@@ -1,0 +1,222 @@
+[
+  {
+    "id": "arrive",
+    "ages": [ 0 ],
+    "type": "fixed",
+    "season": "autumn",
+    "time": "dusk",
+    "scene": "Posy is five. She holds her face to yours for a long look. \"Potato,\" she says.",
+    "stage": {
+      "view": "wide",
+      "cast": [
+        { "who": "mum", "at": "lamp_a", "pose": "hold", "mood": "happy", "face": "right", "outfit": "baby" },
+        { "who": "posy", "at": "floor_a", "pose": "reach", "mood": "talk", "face": "left" },
+        { "who": "dad", "at": "table_back", "pose": "idle_dad", "mood": "happy", "face": "left" },
+        { "who": "gramps", "at": "chair", "pose": "sit_gramps", "mood": "happy", "face": "left" }
+      ],
+      "enter": [ { "sound": "hum_posy", "wait": 0.6 } ]
+    },
+    "touch": { "kind": "tap", "targets": [ { "id": "posy", "option": 0 }, { "id": "lamp", "option": 1 } ], "hint": "Tap Posy, or the lamp." },
+    "options": [
+      {
+        "label": "Grab her nose",
+        "cost": 1,
+        "effects": { "p": 8, "bold": 1 },
+        "memory": [ "posy" ],
+        "outcome": "She honks like a goose. She honks until Gramps honks back.",
+        "caption": "The potato gets hold of a nose, and will not give it back.",
+        "act": [
+          { "who": "posy", "clip": "hop", "mood": "happy" },
+          { "sound": "giggle", "wait": 0.2 },
+          { "who": "gramps", "clip": "laugh", "mood": "happy", "wait": 0.5 },
+          { "who": "dad", "clip": "laugh", "mood": "happy", "wait": 0.6 }
+        ]
+      },
+      {
+        "label": "Stare at the lamp",
+        "cost": 0,
+        "effects": { "curious": 1, "m": 3 },
+        "memory": [ "lamp" ],
+        "outcome": "Mum sees where you are looking, and turns it toward you.",
+        "caption": "Your first favourite thing. It cost four pounds, and it wobbles.",
+        "act": [
+          { "view": "lamp" },
+          { "who": "posy", "clip": "idle_posy", "mood": "neutral" },
+          { "who": "mum", "face": "left", "wait": 0.2 },
+          { "sound": "lamp", "wait": 0.6 },
+          { "fx": "lampflare", "wait": 0.7 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "steps",
+    "ages": [ 1 ],
+    "type": "fixed",
+    "season": "autumn",
+    "time": "dusk",
+    "scene": "You are standing up, holding on to nothing. Nobody breathes. Three pairs of arms open.",
+    "stage": {
+      "view": "floor",
+      "cast": [
+        { "who": "you", "at": "bed_a", "pose": "idle_you", "face": "left" },
+        { "who": "mum", "at": "floor_a", "pose": "kneel", "mood": "happy", "face": "right" },
+        { "who": "dad", "at": "lamp_a", "pose": "kneel", "mood": "happy", "face": "right" },
+        { "who": "gramps", "at": "chair", "pose": "sit_gramps", "mood": "happy", "face": "left" },
+        { "who": "posy", "at": "table_back", "pose": "idle_posy", "face": "right" }
+      ]
+    },
+    "touch": {
+      "kind": "drag",
+      "item": "you",
+      "targets": [ { "id": "mum", "option": 0 }, { "id": "dad", "option": 1 }, { "id": "gramps", "option": 2 } ],
+      "hint": "Drag yourself to someone."
+    },
+    "options": [
+      {
+        "label": "Walk to Mum",
+        "cost": 1,
+        "effects": { "m": 10 },
+        "set": { "steps_to": "m" },
+        "outcome": "Four steps and a fall. She catches the fall.",
+        "act": [
+          { "who": "you", "clip": "sit_floor_tot", "mood": "happy" },
+          { "who": "you", "to": "floor_b", "clip": "toddle" },
+          { "who": "mum", "clip": "hug", "mood": "happy", "wait": 0.7 },
+          { "who": "dad", "clip": "laugh", "mood": "happy", "wait": 0.6 },
+          { "sound": "hum_mum", "wait": 0.8 },
+          { "sound": "pencil", "wait": 1.6 }
+        ]
+      },
+      {
+        "label": "Walk to Dad",
+        "cost": 1,
+        "effects": { "d": 10 },
+        "set": { "steps_to": "d" },
+        "outcome": "Past Mum, past the table. He cheers so loudly that you sit down.",
+        "act": [
+          { "who": "you", "clip": "sit_floor_tot", "mood": "happy" },
+          { "who": "you", "to": "door_a", "clip": "toddle" },
+          { "who": "mum", "face": "left", "wait": 0.9 },
+          { "who": "dad", "clip": "hop", "mood": "happy", "wait": 1.4 },
+          { "who": "posy", "clip": "hop", "mood": "happy", "wait": 1.4 },
+          { "sound": "hum_dad", "wait": 1.4 },
+          { "sound": "pencil", "wait": 1.9 }
+        ]
+      },
+      {
+        "label": "To Gramps, sitting down",
+        "cost": 0,
+        "effects": { "g": 8 },
+        "set": { "steps_to": "g" },
+        "outcome": "His keys jingle. By supper he has told the street you ran.",
+        "act": [
+          { "who": "you", "clip": "hug", "mood": "happy" },
+          { "who": "you", "to": "chair_a", "clip": "toddle" },
+          { "who": "gramps", "clip": "laugh", "mood": "happy", "wait": 0.9 },
+          { "who": "you", "face": "right", "wait": 1 },
+          { "who": "mum", "clip": "idle_mum" },
+          { "who": "dad", "clip": "idle_dad" },
+          { "sound": "keys", "wait": 1 },
+          { "sound": "pencil", "wait": 1.7 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "shoe",
+    "ages": [ 1 ],
+    "type": "fixed",
+    "season": "summer",
+    "time": "dawn",
+    "scene": "Dad is hopping. One shoe on, a boat to catch. The other shoe is beside you.",
+    "stage": {
+      "view": "wide",
+      "cast": [
+        { "who": "dad", "at": "door_a", "pose": "hop", "face": "right", "outfit": "coat" },
+        { "who": "you", "at": "floor_a", "pose": "sit_floor_tot", "face": "right" },
+        { "who": "mum", "at": "table_back", "pose": "idle_mum", "face": "left" }
+      ],
+      "props": [ { "id": "shoe_dad", "at": "floor_item" }, { "id": "suitcase", "at": "door_b" } ],
+      "enter": [ { "sound": "boat_notes", "wait": 0.6 } ]
+    },
+    "touch": {
+      "kind": "drag",
+      "item": "shoe_dad",
+      "targets": [ { "id": "radiator", "option": 0 }, { "id": "dad", "option": 1 } ],
+      "hint": "Drag the shoe. It is heavy."
+    },
+    "options": [
+      {
+        "label": "Hide it",
+        "cost": 0,
+        "effects": { "jar": -2, "d": 6, "m": 4, "mood": 1 },
+        "set": { "shoe": "stay" },
+        "memory": [ "shoe" ],
+        "outcome": "He looks everywhere but at you. The boat goes without him.",
+        "caption": "The morning the shoe was nowhere. Everyone looked. You looked too.",
+        "act": [
+          { "view": "floor" },
+          { "prop": "shoe_dad", "to": "radiator" },
+          { "who": "you", "clip": "look_away" },
+          { "sound": "clank", "wait": 0.8 },
+          { "who": "dad", "clip": "laugh", "mood": "happy", "wait": 0.1 },
+          { "who": "dad", "clip": "idle_dad", "mood": "neutral", "face": "left", "wait": 1.2 },
+          { "who": "dad", "face": "right", "wait": 1.7 },
+          { "who": "dad", "face": "left", "wait": 2.1 },
+          { "who": "dad", "clip": "kneel", "wait": 2.4 },
+          { "who": "dad", "to": "table_r", "clip": "walk_dad", "wait": 2.4 },
+          { "who": "dad", "face": "left", "mood": "sad", "wait": 4.4 },
+          { "who": "dad", "face": "right", "wait": 5 }
+        ]
+      },
+      {
+        "label": "Bring it",
+        "cost": 0,
+        "effects": { "jar": 3, "d": 8, "m": -2, "curious": 1 },
+        "set": { "shoe": "go" },
+        "memory": [ "shoe" ],
+        "outcome": "He ties it slowly, as if the lace were very long. Then stairs.",
+        "caption": "The morning you carried a shoe as long as your arm.",
+        "act": [
+          { "view": "door", "wait": 0.3 },
+          { "prop": "shoe_dad", "to": "dad.handR" },
+          { "who": "you", "clip": "idle_you", "mood": "happy", "face": "left" },
+          { "who": "dad", "clip": "tie", "mood": "happy", "wait": 0.4 },
+          { "who": "mum", "clip": "quiet", "mood": "sad", "wait": 0.8 }
+        ]
+      }
+    ],
+    "after": {
+      "quiet": 5,
+      "act": [
+        { "sound": "boat_notes", "wait": 0.2, "needs": { "shoe": "stay" } },
+        { "who": "dad", "clip": "quiet", "mood": "sad", "wait": 0.4, "needs": { "shoe": "stay" } },
+        { "view": "window", "wait": 0.6, "needs": { "shoe": "stay" } },
+        { "who": "dad", "to": "window_b", "clip": "walk_dad", "wait": 0.9, "needs": { "shoe": "stay" } },
+        { "who": "dad", "face": "left", "wait": 2.1, "needs": { "shoe": "stay" } },
+        { "who": "mum", "clip": "quiet", "mood": "sad", "wait": 1, "needs": { "shoe": "stay" } },
+        { "who": "dad", "clip": "sit", "wait": 2.8, "needs": { "shoe": "stay" } },
+        { "who": "dad", "to": "chair", "clip": "walk_dad", "wait": 2.8, "needs": { "shoe": "stay" } },
+        { "who": "dad", "face": "left", "wait": 3.6, "needs": { "shoe": "stay" } },
+        { "who": "you", "clip": "lean", "wait": 3, "needs": { "shoe": "stay" } },
+        { "who": "you", "to": "table_r", "clip": "toddle", "wait": 3, "needs": { "shoe": "stay" } },
+        { "who": "you", "face": "right", "wait": 4.9, "needs": { "shoe": "stay" } },
+        { "who": "dad", "mood": "neutral", "wait": 5, "needs": { "shoe": "stay" } },
+        { "who": "you", "clip": "lean", "wait": 5, "needs": { "shoe": "stay" } },
+        { "who": "dad", "clip": "reach", "mood": "happy", "needs": { "shoe": "go" } },
+        { "prop": "suitcase", "to": "dad.handL", "wait": 1, "needs": { "shoe": "go" } },
+        { "who": "dad", "clip": "idle_dad", "wait": 1.5, "needs": { "shoe": "go" } },
+        { "who": "dad", "to": "door", "clip": "walk_dad", "wait": 1.5, "needs": { "shoe": "go" } },
+        { "who": "mum", "clip": "reach", "needs": { "shoe": "go" } },
+        { "who": "mum", "to": "window_a", "clip": "walk", "wait": 2, "needs": { "shoe": "go" } },
+        { "view": "window", "wait": 2.2, "needs": { "shoe": "go" } },
+        { "sound": "door", "wait": 2.9, "needs": { "shoe": "go" } },
+        { "who": "dad", "hide": true, "wait": 3.3, "needs": { "shoe": "go" } },
+        { "who": "mum", "face": "right", "wait": 3.6, "needs": { "shoe": "go" } },
+        { "sound": "lamp", "wait": 3.7, "needs": { "shoe": "go" } },
+        { "fx": "lampflare", "wait": 3.7, "needs": { "shoe": "go" } }
+      ]
+    }
+  }
+]

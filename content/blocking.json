@@ -1,0 +1,65 @@
+{
+  "cradle": { "view": "bed", "object": "floor_c", "note": "You in bed, A over you.", "cast": [
+    {"role": "you", "at": "bed", "near": "bed_a", "pose": "lie", "face": "right"},
+    {"role": "A", "at": "bed_a", "near": "toys", "pose": "lean_over", "face": "right"} ] },
+  "lap": { "view": "bed", "object": "table_top", "note": "A in the chair, you on the knee. Every act word puts you both back on your feet.", "cast": [
+    {"role": "you", "at": "chair_a", "near": "window_b", "pose": "lap_baby", "face": "right", "needs": {"age": 0, "not": {"country": "jp"}}},
+    {"role": "you", "at": "chair_a", "near": "window_b", "pose": "lap_tot", "face": "right", "needs": {"age": 1, "not": {"country": "jp"}}},
+    {"role": "you", "at": "chair_a", "near": "window_b", "pose": "lap_kid", "face": "right", "needs": {"age": {"min": 2}, "not": {"country": "jp"}}},
+    {"role": "you", "at": "chair_a", "near": "window_b", "pose": "sit_floor", "face": "right", "needs": {"country": "jp"}},
+    {"role": "A", "at": "chair", "near": "chair_a", "pose": "sit", "face": "left"} ] },
+  "table_full": { "view": "table", "object": "table_top", "cast": [
+    {"role": "you", "at": "floor_c", "near": "floor_b", "pose": "idle", "face": "left", "needs": {"not": {"country": "jp"}}},
+    {"role": "you", "at": "floor_c", "near": "floor_b", "pose": "sit_floor", "face": "left", "needs": {"country": "jp"}},
+    {"role": "A", "at": "table_l", "near": "floor_a", "pose": "sit", "face": "right"},
+    {"role": "B", "at": "table_r", "near": "floor_b", "pose": "sit", "face": "left"},
+    {"role": "C", "at": "floor_a", "near": "door_a", "pose": "sit_floor", "face": "right", "needs": {"family": "twins", "age": {"max": 3}}},
+    {"role": "C", "at": "table_back", "near": "stove_b", "pose": "talk", "face": "left", "needs": {"not": {"family": "twins", "age": {"max": 3}}}} ] },
+  "table_low_voices": { "view": "wide", "object": "table_top", "cast": [
+    {"role": "you", "at": "bed", "near": "bed_a", "pose": "lie", "face": "left", "needs": {"age": 0}},
+    {"role": "you", "at": "bed", "near": "bed_a", "pose": "listen_tot", "face": "left", "needs": {"age": 1}},
+    {"role": "you", "at": "bed", "near": "bed_a", "pose": "listen", "face": "left", "needs": {"age": {"min": 2}}},
+    {"role": "A", "at": "table_l", "near": "floor_a", "pose": "sit", "face": "right", "mood": "sad"},
+    {"role": "B", "at": "table_back", "near": "stove_a", "pose": "lean", "face": "left", "mood": "talk"},
+    {"role": "C", "at": "floor_c", "near": "floor_b", "pose": "lie", "face": "right"} ] },
+  "floor_play": { "view": "floor", "object": "floor_item", "cast": [
+    {"role": "you", "at": "floor_b", "near": "toys", "pose": "sit_floor", "face": "right"},
+    {"role": "A", "at": "bed_a", "near": "toys", "pose": "kneel", "face": "left", "mood": "happy"},
+    {"role": "B", "at": "floor_a", "near": "door_a", "pose": "sit_floor", "face": "right", "needs": {"family": "twins", "age": {"max": 2}}},
+    {"role": "B", "at": "window_a", "near": "floor_b", "pose": "idle", "face": "left", "needs": {"not": {"family": "twins", "age": {"max": 2}}}} ] },
+  "floor_ring": { "view": "floor", "object": "floor_item", "cast": [
+    {"role": "you", "at": "floor_c", "near": "floor_b", "pose": "idle", "face": "left"},
+    {"role": "A", "at": "floor_a", "near": "floor_b", "pose": "kneel", "face": "right"},
+    {"role": "B", "at": "bed_a", "near": "toys", "pose": "idle", "face": "left", "needs": {"family": "twins", "age": {"min": 4}}},
+    {"role": "B", "at": "table_back", "near": "stove_b", "pose": "idle", "face": "right", "needs": {"not": {"family": "twins", "age": {"min": 4}}}},
+    {"role": "C", "at": "table_l", "near": "door_a", "pose": "idle", "face": "right"} ] },
+  "stove_pair": { "view": "stove", "object": "table_top", "cast": [
+    {"role": "you", "at": "table_l", "near": "stove_a", "pose": "idle", "face": "right"},
+    {"role": "A", "at": "stove_b", "near": "stove_a", "pose": "reach", "face": "left"} ] },
+  "door_visit": { "view": "wide", "object": "floor_item", "cast": [
+    {"role": "you", "at": "floor_c", "near": "floor_b", "pose": "idle", "face": "left"},
+    {"role": "A", "at": "door_b", "near": "door_a", "pose": "idle", "face": "right", "outfit": "coat"},
+    {"role": "B", "at": "floor_a", "near": "door_a", "pose": "sit_floor", "face": "left", "needs": {"family": "twins", "age": {"max": 2}}},
+    {"role": "B", "at": "table_back", "near": "stove_b", "pose": "idle", "face": "left", "needs": {"not": {"family": "twins", "age": {"max": 2}}}} ] },
+  "door_leave": { "view": "door", "object": "floor_item", "cast": [
+    {"role": "you", "at": "floor_c", "near": "floor_b", "pose": "idle", "face": "left", "mood": "sad"},
+    {"role": "A", "at": "door_b", "near": "door_a", "pose": "idle", "face": "right", "outfit": "coat"},
+    {"role": "B", "at": "floor_a", "near": "door_a", "pose": "sit_floor", "face": "left", "needs": {"family": "twins", "age": {"max": 2}}},
+    {"role": "B", "at": "table_back", "near": "stove_b", "pose": "quiet", "face": "left", "needs": {"not": {"family": "twins", "age": {"max": 2}}}} ] },
+  "window_watch": { "view": "window", "object": "sill_top", "cast": [
+    {"role": "you", "at": "sill", "near": "window_a", "pose": "lie", "face": "left", "needs": {"age": 0}},
+    {"role": "you", "at": "sill", "near": "window_a", "pose": "sit_high_tot", "face": "left", "needs": {"age": 1}},
+    {"role": "you", "at": "sill", "near": "window_a", "pose": "sit_high", "face": "left", "needs": {"age": {"min": 2, "max": 3}}},
+    {"role": "you", "at": "window_b", "near": "window_a", "pose": "idle", "face": "left", "needs": {"age": {"min": 4}}},
+    {"role": "A", "at": "window_a", "near": "window_b", "pose": "idle", "face": "right"} ] },
+  "wall_work": { "view": "wall", "object": "wall_a", "cast": [
+    {"role": "you", "at": "bed", "near": "bed_a", "pose": "reach", "face": "right", "needs": {"age": {"max": 1}}},
+    {"role": "you", "at": "wall_a", "near": "bed_a", "pose": "reach", "face": "right", "needs": {"age": {"min": 2}}},
+    {"role": "A", "at": "bed_a", "near": "wall_a", "pose": "watch_over", "face": "right"} ] },
+  "night_bed": { "view": "bed", "object": "floor_c", "cast": [
+    {"role": "you", "at": "bed", "near": "bed_a", "pose": "lie", "face": "right"},
+    {"role": "A", "at": "bed_a", "near": "toys", "pose": "kneel", "face": "right"} ] },
+  "street": { "view": "street", "object": "low_b", "cast": [
+    {"role": "you", "at": "low_b", "near": "low_a", "pose": "idle", "face": "left"},
+    {"role": "A", "at": "low_a", "near": "low_b", "pose": "idle", "face": "right"} ] }
+}

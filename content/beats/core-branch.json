@@ -1,0 +1,281 @@
+[
+  {
+    "id": "busdad_s",
+    "ages": [ 2 ],
+    "type": "branch",
+    "needs": { "shoe": "stay" },
+    "season": "autumn",
+    "time": "dusk",
+    "scene": "Dad's first night home from driving the number 9. He smells of diesel and other people's chips.",
+    "stage": {
+      "view": "door",
+      "cast": [
+        { "who": "dad", "at": "door_b", "pose": "idle_dad", "outfit": "bus", "face": "right" },
+        { "who": "you", "at": "floor_a", "pose": "idle_you", "face": "left" },
+        { "who": "mum", "at": "stove_b", "pose": "idle_mum", "face": "left" },
+        { "who": "posy", "at": "floor_b", "pose": "idle_posy", "face": "left" }
+      ],
+      "enter": [ { "sound": "door" }, { "sound": "coins", "wait": 0.8 } ]
+    },
+    "options": [
+      {
+        "label": "Wear his hat",
+        "cost": 1,
+        "effects": { "d": 10 },
+        "memory": [ "dad" ],
+        "outcome": "It comes down to your chin. You drive the table to town.",
+        "caption": "Number 9, all stops to the table. The driver could not see.",
+        "act": [
+          { "who": "dad", "clip": "kneel", "mood": "happy" },
+          { "who": "you", "clip": "dance", "mood": "happy", "wait": 0.4 },
+          { "who": "posy", "clip": "laugh", "mood": "happy", "wait": 0.8 },
+          { "sound": "giggle", "wait": 0.8 }
+        ]
+      },
+      {
+        "label": "Ring his bell",
+        "cost": 2,
+        "effects": { "d": 8, "p": 5, "mood": 1 },
+        "memory": [ "dad" ],
+        "outcome": "Ding. \"Last stop,\" says Dad. Everybody has to get off the kitchen.",
+        "caption": "Last stop, the sink. Mum had not paid. She was put off twice.",
+        "act": [
+          { "view": "wide" },
+          { "sound": "clank" },
+          { "who": "you", "clip": "hop", "mood": "happy" },
+          { "who": "dad", "clip": "sing", "mood": "talk", "wait": 0.2 },
+          { "who": "mum", "clip": "wave", "mood": "happy", "wait": 0.4 },
+          { "who": "mum", "to": "window_b", "clip": "walk", "wait": 0.4 },
+          { "who": "posy", "clip": "hop", "mood": "happy", "wait": 0.4 },
+          { "who": "posy", "to": "bed_a", "clip": "walk_posy", "wait": 0.4 },
+          { "sound": "clank", "wait": 1.2 }
+        ]
+      },
+      {
+        "label": "Lean on his leg",
+        "cost": 0,
+        "effects": { "d": 5 },
+        "memory": [ "dad" ],
+        "outcome": "He stands there a long time, with one arm still in his coat.",
+        "caption": "Dad, being a wall. He was good at it.",
+        "act": [
+          { "view": "lamp" },
+          { "who": "you", "clip": "lean" },
+          { "who": "you", "to": "door_a", "clip": "toddle" },
+          { "who": "dad", "clip": "quiet", "mood": "happy", "wait": 0.8 },
+          { "sound": "hum_dad", "wait": 1.2 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "postcard_g",
+    "ages": [ 2 ],
+    "type": "branch",
+    "needs": { "shoe": "go" },
+    "season": "autumn",
+    "time": "day",
+    "scene": "The first postcard from Dad. A gravy stain, and a drawing of you steering the boat.",
+    "stage": {
+      "view": "table",
+      "cast": [
+        { "who": "mum", "at": "table_back", "pose": "reach", "mood": "talk", "face": "left" },
+        { "who": "you", "at": "table_l", "pose": "idle_you", "face": "right" },
+        { "who": "posy", "at": "table_r", "pose": "idle_posy", "mood": "happy", "face": "left" }
+      ],
+      "props": [ { "id": "postcard", "at": "mum.handR" } ],
+      "enter": [ { "sound": "paper" }, { "sound": "gull", "wait": 1 } ]
+    },
+    "options": [
+      {
+        "label": "Kiss the card",
+        "cost": 0,
+        "effects": { "d": 5 },
+        "memory": [ "dad" ],
+        "outcome": "It tastes of gravy. Mum has something to do at the sink.",
+        "caption": "First postcard. Tasted before it was read.",
+        "act": [
+          { "prop": "postcard", "to": "you.handR" },
+          { "who": "you", "clip": "hug", "mood": "happy" },
+          { "sound": "paper" },
+          { "who": "mum", "clip": "look_away", "mood": "sad", "wait": 0.5 },
+          { "who": "mum", "to": "stove_a", "clip": "walk", "wait": 0.5 }
+        ]
+      },
+      {
+        "label": "Post him a crust",
+        "cost": 1,
+        "effects": { "d": 8, "kind": 1 },
+        "memory": [ "dad" ],
+        "outcome": "Mum puts it in an envelope and really posts it. Two stamps.",
+        "caption": "One crust, two stamps. Dad wrote back that it was delicious.",
+        "act": [
+          { "view": "door" },
+          { "prop": "postcard", "to": "you.handR" },
+          { "who": "you", "clip": "hop", "mood": "happy" },
+          { "who": "mum", "clip": "wave", "mood": "happy" },
+          { "who": "mum", "to": "stove_a", "clip": "walk" },
+          { "sound": "card", "wait": 0.6 },
+          { "sound": "door", "wait": 1.5 }
+        ]
+      },
+      {
+        "label": "Tear it",
+        "cost": 1,
+        "effects": { "d": -6, "bold": 1, "p": 4 },
+        "mark": [ "taped_card" ],
+        "memory": [ "dad" ],
+        "outcome": "Posy tapes him back together. He has been crooked ever since.",
+        "caption": "Dad and boat, repaired by Posy. The boat is now upstairs from the sea.",
+        "act": [
+          { "sound": "paper" },
+          { "prop": "postcard", "to": "you.handR" },
+          { "prop": "postcard", "to": "posy.handR", "wait": 1.2 },
+          { "who": "you", "clip": "sit_floor", "mood": "sad" },
+          { "who": "mum", "clip": "quiet", "mood": "sad", "wait": 0.4 },
+          { "who": "posy", "clip": "kneel_kid", "mood": "neutral", "wait": 0.4 },
+          { "who": "posy", "to": "bed_a", "clip": "walk_posy", "wait": 0.4 },
+          { "who": "posy", "face": "left", "wait": 1.1 },
+          { "sound": "paper", "wait": 1.4 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "jar_s",
+    "ages": [ 4 ],
+    "type": "branch",
+    "needs": { "shoe": "stay" },
+    "season": "spring",
+    "time": "night",
+    "scene": "Coins in piles on the table. One pile is much too short. Mum and Dad whisper numbers at it.",
+    "stage": {
+      "view": "table",
+      "cast": [
+        { "who": "mum", "at": "table_l", "pose": "sit", "mood": "sad", "face": "right" },
+        { "who": "dad", "at": "table_r", "pose": "sit", "mood": "sad", "face": "left" },
+        { "who": "you", "at": "table_back", "pose": "idle_you", "face": "right" }
+      ],
+      "enter": [ { "sound": "coins", "wait": 0.5 } ]
+    },
+    "options": [
+      {
+        "label": "Add your button",
+        "cost": 1,
+        "effects": { "kind": 2, "m": 6, "d": 6, "mood": 1 },
+        "mark": [ "button" ],
+        "memory": [ "money" ],
+        "outcome": "Mum counts it in with the rest, and writes it down.",
+        "caption": "Rent, that month: some coins, and one good button.",
+        "act": [
+          { "who": "you", "clip": "reach", "mood": "happy" },
+          { "sound": "coins", "wait": 0.4 },
+          { "who": "mum", "clip": "reach", "mood": "happy", "wait": 0.5 },
+          { "who": "dad", "mood": "happy", "wait": 1 },
+          { "sound": "pencil", "wait": 1.4 }
+        ]
+      },
+      {
+        "label": "Dance on the table",
+        "cost": 2,
+        "effects": { "mood": 2, "d": 6, "bold": 1 },
+        "memory": [ "money" ],
+        "outcome": "The coins jump. Then Dad does. They have to start counting again.",
+        "caption": "The night the money danced. There was not more of it.",
+        "act": [
+          { "who": "you", "to": "table_top", "clip": "hop" },
+          { "who": "you", "clip": "dance", "mood": "happy", "wait": 0.5 },
+          { "sound": "coins", "wait": 0.6 },
+          { "who": "dad", "clip": "dance", "mood": "happy", "wait": 0.6 },
+          { "who": "mum", "clip": "laugh", "mood": "happy", "wait": 0.6 },
+          { "sound": "coins", "wait": 1.3 }
+        ]
+      },
+      {
+        "label": "Listen from bed",
+        "cost": 0,
+        "effects": { "curious": 1, "mood": -1 },
+        "memory": [ "money" ],
+        "outcome": "Numbers. Then no numbers. Then the jar going back on its shelf.",
+        "caption": "Things heard from bed: eleven, eleven, still eleven.",
+        "act": [
+          { "view": "bed" },
+          { "who": "you", "clip": "sit_floor" },
+          { "who": "you", "to": "bed_a", "clip": "walk" },
+          { "who": "dad", "clip": "quiet", "mood": "sad", "wait": 0.6 },
+          { "sound": "coins", "wait": 1.5 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "visit_g",
+    "ages": [ 4 ],
+    "type": "branch",
+    "needs": { "shoe": "go" },
+    "season": "spring",
+    "time": "day",
+    "scene": "Dad is home for three days. He has brought a beard. Nobody told you about the beard.",
+    "stage": {
+      "view": "door",
+      "cast": [
+        { "who": "dad", "at": "door_b", "pose": "kneel", "outfit": "coat", "mood": "happy", "face": "right" },
+        { "who": "you", "at": "floor_a", "pose": "idle_you", "face": "left" },
+        { "who": "posy", "at": "floor_b", "pose": "idle_posy", "mood": "happy", "face": "left" },
+        { "who": "mum", "at": "stove_b", "pose": "idle_mum", "mood": "happy", "face": "left" }
+      ],
+      "props": [ { "id": "suitcase", "at": "door" } ],
+      "enter": [ { "sound": "door" }, { "sound": "hum_dad", "wait": 0.8 } ]
+    },
+    "options": [
+      {
+        "label": "Touch the beard",
+        "cost": 1,
+        "effects": { "d": 12 },
+        "memory": [ "dad" ],
+        "outcome": "It feels like the doormat. Underneath, it is him.",
+        "caption": "The beard, inspected and allowed to stay.",
+        "act": [
+          { "view": "lamp" },
+          { "who": "you", "clip": "reach", "mood": "happy" },
+          { "who": "you", "to": "door_a", "clip": "walk" },
+          { "who": "dad", "clip": "laugh", "mood": "happy", "wait": 0.8 },
+          { "sound": "giggle", "wait": 1 }
+        ]
+      },
+      {
+        "label": "Hide behind Posy",
+        "cost": 0,
+        "effects": { "p": 6, "d": -4 },
+        "memory": [ "dad" ],
+        "outcome": "He sits down on the floor in his coat, and waits.",
+        "caption": "Dad, waiting. He brought a sandwich for it.",
+        "act": [
+          { "who": "you", "clip": "look_away", "mood": "sad" },
+          { "who": "you", "to": "toys", "clip": "walk" },
+          { "who": "you", "face": "left", "wait": 1.1 },
+          { "who": "posy", "clip": "talk", "mood": "talk", "wait": 0.4 },
+          { "who": "dad", "clip": "sit_floor", "mood": "neutral", "wait": 0.4 }
+        ]
+      },
+      {
+        "label": "Show him your bed",
+        "cost": 2,
+        "effects": { "d": 15 },
+        "memory": [ "dad" ],
+        "outcome": "He sleeps on the floor beside it. His feet reach the table.",
+        "caption": "Dad's bed for three nights. Most of him fitted.",
+        "act": [
+          { "view": "bed" },
+          { "who": "you", "clip": "sit_floor", "mood": "happy" },
+          { "who": "you", "to": "wall_a", "clip": "walk" },
+          { "who": "dad", "clip": "lie", "mood": "happy" },
+          { "who": "dad", "to": "floor_c", "clip": "walk_dad" },
+          { "who": "dad", "face": "left", "wait": 1.6 },
+          { "who": "posy", "clip": "laugh", "mood": "happy" },
+          { "who": "posy", "to": "table_back", "clip": "walk_posy" }
+        ]
+      }
+    ]
+  }
+]

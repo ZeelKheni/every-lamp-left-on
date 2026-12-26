@@ -1,0 +1,15 @@
+{
+  "id": "us",
+  "name": "United States",
+  "illnessJar": 3,
+  "floorSeats": [],
+  "names": {"you":["Charlotte","Amelia","Sophia","Evelyn","Olivia","Mia","Camila","Aaliyah","Nevaeh","Grace","Oliver","Theodore","Noah","Liam","Mateo","Elijah"],"other":{"she":["Denise","Rosa","Tanya","Gail","Yolanda","Renee","Carla","Hannah","Jasmine","Nora"],"he":["Darnell","Hector","Curtis","Joel","Wesley","Stefan","Dominic","Adrian","Caleb"]},"surname":["Miller","Johnson","Rivera","Torres","Kowalski","Nagy","Novak","Washington","Murphy"]},
+  "calls": {"parent":{"she":["Mommy","Mom","Mama","Mami"],"he":["Daddy","Dad","Papi"]},"grandparent":{"she":["Grandma","Nana","Abuela"],"he":["Grandpa","Papa","Abuelo"]},"sibling":{"she":["{name}"],"he":["{name}"]},"friend":{"she":["{name}"],"he":["{name}"]},"youngrelative":{"she":["Aunt {name}"],"he":["Uncle {name}"]},"neighbour":{"she":["Mrs. {surname}","Miss {name}"],"he":["Mr. {surname}"]}},
+  "groups": {
+    "english": {"surname":["Miller","Johnson","Kowalski","Nagy","Novak","Washington","Murphy"],"you":["Charlotte","Amelia","Sophia","Evelyn","Olivia","Mia","Aaliyah","Nevaeh","Grace","Oliver","Theodore","Noah","Liam","Elijah"],"other":{"she":["Denise","Tanya","Gail","Renee","Hannah","Jasmine","Nora"],"he":["Darnell","Curtis","Joel","Wesley","Stefan","Dominic","Caleb"]},"calls":{"parent":{"she":["Mommy","Mom","Mama"],"he":["Daddy","Dad"]},"grandparent":{"she":["Grandma","Nana"],"he":["Grandpa","Papa"]},"youngrelative":{"she":["Aunt {name}"],"he":["Uncle {name}"]}}},
+    "spanish": {"surname":["Rivera","Torres"],"you":["Camila","Sophia","Mia","Mateo","Elijah","Noah"],"other":{"she":["Rosa","Yolanda","Carla"],"he":["Hector","Adrian","Andres"]},"calls":{"parent":{"she":["Mami","Mama"],"he":["Papi","Papá"]},"grandparent":{"she":["Abuela"],"he":["Abuelo"]},"youngrelative":{"she":["Tía {name}"],"he":["Tío {name}"]}}}
+  },
+  "words": {"treat":["a cookie","a cracker"],"meal":["chili","spaghetti"],"toy":["toy truck"],"treasure":["mixing bowl"],"street":["the porch"]},
+  "looks": {"skins":[0,1,2,3,4,5,6,7],"hair":[0,1,2,3,4],"grey":5,"styles":{"she":["crop","fringe","bob","long","wavy","ponytail","bun","knot","plaits","curls","afro","locs"],"he":["crop","side","fringe","wavy","curls","afro","locs"]},"youStyles":["curly","straight","wavy"],"tops":[0,1,2,3,4,5],"bottoms":[0,1],"extras":{"she":["glasses","apron"],"he":["glasses","moustache","beard","apron"]}},
+  "homes": {"a":{"name":"Upstairs apartment"},"b":{"name":"Old wooden house"}}
+}

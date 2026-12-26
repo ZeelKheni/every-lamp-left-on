@@ -1,0 +1,19 @@
+[
+  { "id": "wild_stone", "slot": "wild", "ages": [4], "season": "winter", "time": "dawn", "place": "street", "view": "step",
+    "who": {"A": "out", "you": "neutral"},
+    "object": "stone",
+    "enter": [{"prop": "stone", "to": "A.handR"}],
+    "scene": "Something came through {out}'s roof in the night. It is black, the size of an egg, and warm.",
+    "options": [
+      {"label": "Show everybody", "cost": 2, "spare": -1, "tag": "people", "effects": {"m": 8, "bold": 1, "mood": -1}, "set": {"stone": "shown"}, "outcome": "{Main} sends for a professor. The professor asks to hold it again, please.", "act": ["you cheer", "out point"]},
+      {"label": "Put it in your pocket", "cost": 1, "tag": "make", "effects": {"m": 6, "curious": 1}, "set": {"stone": "pocket"}, "outcome": "{Main} finds you warm in the snow, and never works out why.", "act": ["you take", "you hide_low"]},
+      {"label": "Give it to {out}", "cost": 0, "spare": 1, "effects": {"g": 4, "kind": 1}, "set": {"stone": "given"}, "outcome": "{Out} keeps it on the windowsill, and never needs gloves again.", "act": ["you give out", "out laugh"]} ] },
+  { "id": "wild_double", "slot": "wild", "ages": [4], "season": "spring", "time": "day", "place": "street", "view": "street_house",
+    "who": {"A": "main", "you": "neutral"},
+    "props": [{"id": "double", "at": "low_step"}],
+    "scene": [{"needs": {"family": "twins"}, "text": "Across the street stands a child with your face. It is not {kin}. {Kin} is looking too."}, {"needs": {"family": "chosen"}, "text": "Across the street stands a child with your face. {Main} has seen it too, and holds you tighter."}, {"text": "Across the street stands a child with your face and your clothes. The child looks as surprised as you."}],
+    "options": [
+      {"label": "Wave", "cost": 1, "tag": "people", "effects": {"m": 6, "curious": 1}, "set": {"double": "waved"}, "outcome": "The child waves too, but with the wrong hand. So it is not a mirror.", "act": ["you cheer", "main point"]},
+      {"label": "Shout your own name", "cost": 2, "spare": -1, "tag": "sound", "effects": {"m": 8, "bold": 1, "mood": -1}, "set": {"double": "waved"}, "outcome": "The child turns round, and so do you. {Main} says it is time to go.", "act": ["you cheer", "main hug you"]},
+      {"label": "Hide behind {main}", "cost": 0, "spare": 1, "effects": {"m": 4, "kind": 1}, "set": {"double": "hid"}, "outcome": "When you look again there is only a coat button on the ground. Yours.", "act": ["you hide_low", "main search"]} ] }
+]

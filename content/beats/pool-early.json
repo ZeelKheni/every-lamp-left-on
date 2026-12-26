@@ -1,0 +1,240 @@
+[
+  {
+    "id":"nightwail","ages":[0],"type":"pool","order":1,"season":"winter","time":"night","scene":"It is three in the morning, and two people are pretending to be asleep. You can hear them hoping.",
+    "stage": {
+      "view": "bed",
+      "cast": [
+        {"who":"you","at":"bed","pose":"cot","mood":"neutral","face":"left"},
+        {"who":"dad","at":"chair","pose":"sit","mood":"neutral","face":"left"},
+        {"who":"mum","at":"bed_a","pose":"quiet","mood":"neutral","face":"left"}
+      ],
+      "enter": [{"sound":"yawn","wait":0.8},{"who":"mum","face":"right","wait":2.2}]
+    },
+    "options": [
+      { "label":"Howl for everyone","cost":2,"effects":{"d":10,"m":-3,"bold":1},"memory":["song"],"outcome":"Dad comes, singing. None of the words are in the right order.","caption":"The night Dad sang every word he knew, in the order he found them.",
+        "act": [
+          {"who":"you","clip":"hop","mood":"sad"},
+          {"sound":"hum_dad","wait":0.5},
+          {"who":"mum","clip":"walk","to":"floor_b","mood":"sad"},
+          {"who":"dad","clip":"walk_dad","to":"wall_a","mood":"happy"},
+          {"who":"dad","clip":"sing","mood":"talk","wait":1}
+        ] },
+      { "label":"Whimper softly","cost":1,"effects":{"m":8},"memory":["song"],"outcome":"Mum hums long after you stop. Perhaps it was for her.","caption":"Mum at the window, humming to one of you.",
+        "act": [
+          {"who":"you","mood":"sad"},
+          {"view":"window"},
+          {"who":"mum","clip":"walk","to":"window_b","mood":"happy"},
+          {"sound":"hum_mum","wait":0.8},
+          {"who":"you","mood":"happy","wait":1.6}
+        ] },
+      { "label":"Suck your thumb","cost":0,"effects":{"curious":1},"outcome":"You watch the snow alone. Your thumb is excellent company.","caption":"Three in the morning, one thumb, all the snow you could want.",
+        "act": [
+          {"who":"you","mood":"happy"},
+          {"sound":"yawn","wait":0.4},
+          {"who":"mum","clip":"walk","to":"floor_a","mood":"happy","wait":0.2},
+          {"fx":"lampflare","wait":0.5}
+        ] }
+    ]
+  },
+  {
+    "id":"tooth","ages":[0],"type":"pool","order":3,"season":"spring","time":"day","scene":"A tooth is moving in. Gramps, who has a few gaps of his own, offers you a thumb.",
+    "stage": {
+      "view": "window",
+      "cast": [
+        {"who":"gramps","at":"chair","pose":"sit_gramps","mood":"happy","face":"left"},
+        {"who":"you","at":"gramps.handR","pose":"idle_you","mood":"sad","face":"left"}
+      ],
+      "enter": [{"sound":"gull","wait":1},{"sound":"keys","wait":2}]
+    },
+    "options": [
+      { "label":"Bite the thumb","cost":1,"effects":{"g":8,"bold":1},"outcome":"He shows the dent to the window, the street and one gull.","caption":"Your first tooth, and the thumb it was tried on.",
+        "act": [
+          {"who":"you","mood":"happy"},
+          {"who":"gramps","clip":"walk_gramps","to":"window_b","mood":"sad"},
+          {"who":"gramps","clip":"talk","mood":"happy","wait":0.6},
+          {"sound":"gull","wait":0.9}
+        ] },
+      { "label":"Chew his keys","cost":1,"effects":{"g":5,"curious":1,"health":-1},"memory":["keys"],"outcome":"They taste of doors. He names each one while you dribble on it.","caption":"Shop door, back door, coal hole, and one he had to think about.",
+        "act": [
+          {"who":"you","clip":"reach","mood":"happy"},
+          {"sound":"keys"},
+          {"sound":"keys","wait":0.7},
+          {"who":"gramps","mood":"talk","wait":0.5},
+          {"sound":"keys","wait":1.3}
+        ] },
+      { "label":"Grizzle on his coat","cost":0,"effects":{"g":3},"outcome":"You leave with polish on your cheek, and Gramps with dribble on his.","caption":"Two people, one coat, a fair swap of smears.",
+        "act": [
+          {"who":"you","mood":"sad"},
+          {"who":"gramps","clip":"hold","mood":"neutral"},
+          {"sound":"soft","wait":0.4},
+          {"who":"you","mood":"neutral","wait":1.2}
+        ] }
+    ]
+  },
+  {
+    "id":"crawl","ages":[0],"type":"pool","order":4,"season":"summer","time":"day","scene":"Today your arms and legs agree about something. The whole floor is yours.",
+    "stage": {
+      "view": "floor",
+      "cast": [
+        {"who":"you","at":"floor_c","pose":"crawl","mood":"happy","face":"left"},
+        {"who":"mum","at":"floor_a","pose":"kneel","mood":"neutral","face":"right"},
+        {"who":"posy","at":"table_r","pose":"kneel_kid","mood":"neutral","face":"left"},
+        {"who":"gramps","at":"chair","pose":"sit_gramps","mood":"happy","face":"left"}
+      ],
+      "enter": [{"sound":"giggle","wait":0.8},{"who":"mum","mood":"happy","wait":1.2}]
+    },
+    "touch": {"kind":"rub","item":"you","hint":"Paddle! Back and forth.","scene":"You have arrived. Down here the table is a building, and everybody is mostly shoes."},
+    "options": [
+      { "label":"To Mum's brush","cost":2,"effects":{"m":10},"mark":["handprints"],"outcome":"Black polish. Five handprints, and you only own two hands.","caption":"Your first signature. Nobody ever managed to scrub it out.",
+        "act": [
+          {"who":"you","clip":"crawl","to":"floor_item","mood":"happy"},
+          {"sound":"soft","wait":0.3},
+          {"sound":"soft","wait":0.6},
+          {"who":"mum","mood":"talk","wait":0.5},
+          {"who":"mum","mood":"happy","wait":1.5}
+        ] },
+      { "label":"To Posy's museum","cost":1,"effects":{"p":10,"curious":1},"memory":["museum"],"outcome":"The tower took all morning. Posy bows, as if falling were the plan.","caption":"Opening day at the museum. The tower came down on time.",
+        "act": [
+          {"who":"you","clip":"crawl","to":"floor_b","mood":"happy"},
+          {"sound":"knock","wait":0.4},
+          {"sound":"knock","wait":0.55},
+          {"sound":"clank","wait":0.7},
+          {"who":"posy","clip":"startle","mood":"sad","wait":0.5},
+          {"who":"posy","clip":"wave","mood":"happy","wait":1.1},
+          {"who":"gramps","mood":"talk","wait":0.8}
+        ] },
+      { "label":"Stay on the rug","cost":0,"effects":{"health":1},"outcome":"You wait. One by one, the whole family comes down to your height.","caption":"You went nowhere, and everybody came.",
+        "act": [
+          {"who":"you","mood":"happy"},
+          {"who":"mum","clip":"walk","to":"floor_item","mood":"happy"},
+          {"who":"posy","clip":"walk_posy","to":"bed_a","mood":"happy","wait":0.3},
+          {"who":"gramps","clip":"walk_gramps","to":"chair_a","mood":"happy","wait":0.3},
+          {"who":"gramps","clip":"kneel","mood":"happy","wait":0.9}
+        ] }
+    ]
+  },
+  {
+    "id":"forsale","ages":[0],"type":"pool","order":2,"season":"spring","time":"day","scene":"\"For sale,\" Posy tells the kitchen. You are in an old suitcase. You cost two biscuits.",
+    "stage": {
+      "view": "table",
+      "cast": [
+        {"who":"you","at":"table_top","pose":"idle_you","mood":"neutral","face":"left"},
+        {"who":"posy","at":"table_l","pose":"talk","mood":"talk","face":"right"},
+        {"who":"mum","at":"table_r","pose":"idle_mum","mood":"neutral","face":"left"}
+      ],
+      "props": [{"id":"suitcase","at":"table_top"}],
+      "enter": [{"sound":"knock","wait":0.3},{"sound":"knock","wait":0.7},{"who":"mum","mood":"happy","wait":1.5}]
+    },
+    "options": [
+      { "label":"Beam at customers","cost":1,"effects":{"p":8,"kind":1},"outcome":"Posy studies your gums and puts you up to three biscuits.","caption":"In your first spring you were worth three biscuits, and rising.",
+        "act": [
+          {"who":"you","clip":"reach","mood":"happy"},
+          {"sound":"giggle"},
+          {"who":"posy","clip":"hop","mood":"happy","wait":0.3},
+          {"sound":"coins","wait":0.6},
+          {"who":"mum","clip":"reach","mood":"happy","wait":0.5}
+        ] },
+      { "label":"Bawl","cost":1,"effects":{"m":6,"p":-4},"outcome":"Shop closed. Mum takes you back without paying, which Posy calls theft.","caption":"Returned to your owner. No biscuits changed hands.",
+        "act": [
+          {"who":"you","mood":"sad"},
+          {"who":"mum","clip":"walk","to":"table_back","mood":"sad"},
+          {"who":"mum","clip":"hold","mood":"happy","wait":1.2},
+          {"who":"posy","clip":"walk_posy","to":"floor_a","mood":"sad","wait":0.4},
+          {"prop":"suitcase","to":"floor_item","wait":0.7},
+          {"sound":"knock","wait":1.5}
+        ] },
+      { "label":"Fall asleep","cost":0,"effects":{"p":3,"health":1},"outcome":"\"Sold out,\" whispers Posy, and sells your left sock instead.","caption":"Asleep on the job. The sock went for half a biscuit.",
+        "act": [
+          {"who":"you","clip":"yawn","mood":"neutral"},
+          {"sound":"yawn"},
+          {"who":"posy","clip":"reach","mood":"happy","wait":0.6},
+          {"who":"mum","clip":"walk","to":"stove_b","mood":"happy","wait":0.2},
+          {"sound":"card","wait":1.2}
+        ] }
+    ]
+  },
+  {
+    "id":"word","ages":[1],"type":"pool","season":"winter","time":"day","scene":"Soup. Three spoons hang in the air, and three faces want you to say something.",
+    "stage": {
+      "view": "table",
+      "cast": [
+        {"who":"mum","at":"table_back","pose":"hold","mood":"happy","face":"right"},
+        {"who":"you","at":"mum.handR","pose":"idle_you","mood":"neutral","face":"right"},
+        {"who":"dad","at":"table_r","pose":"talk","mood":"talk","face":"left"},
+        {"who":"posy","at":"table_l","pose":"reach","mood":"talk","face":"right"}
+      ],
+      "enter": [{"sound":"hum_mum","wait":0.6},{"sound":"hum_dad","wait":1.2},{"sound":"hum_posy","wait":1.8}]
+    },
+    "options": [
+      { "label":"Say \"Posy\"","cost":1,"effects":{"p":12},"memory":["word"],"outcome":"She runs a lap of the table and asks for it in writing.","caption":"Your first word was a sister. She has mentioned it since.",
+        "act": [
+          {"who":"you","mood":"talk"},
+          {"sound":"giggle"},
+          {"who":"posy","clip":"walk_posy","to":"floor_a","mood":"happy","wait":0.1},
+          {"who":"posy","clip":"dance","to":"table_l","mood":"happy","wait":1.1},
+          {"who":"dad","mood":"sad","wait":0.4},
+          {"who":"mum","mood":"sad","wait":0.7}
+        ] },
+      { "label":"Say \"No\"","cost":1,"effects":{"bold":2},"memory":["word"],"outcome":"They roar until the soup shakes. You had meant it, too.","caption":"Your first word was \"No\". It got a standing ovation.",
+        "act": [
+          {"who":"you","mood":"talk"},
+          {"who":"dad","clip":"laugh","mood":"happy","wait":0.4},
+          {"who":"posy","clip":"laugh","mood":"happy","wait":0.6},
+          {"who":"mum","mood":"happy","wait":0.3},
+          {"sound":"hum_dad","wait":0.4},
+          {"sound":"knock","wait":0.8},
+          {"sound":"clank","wait":1.1}
+        ] },
+      { "label":"Blow a bubble","cost":0,"effects":{"d":4,"mood":1},"outcome":"Dad blows a better one back, in leek and potato.","caption":"A long talk with Dad, held entirely in bubbles.",
+        "act": [
+          {"who":"you","mood":"happy"},
+          {"sound":"soft"},
+          {"who":"dad","clip":"kneel","mood":"happy","wait":0.4},
+          {"sound":"soft","wait":0.9},
+          {"who":"posy","clip":"idle_posy","mood":"neutral","wait":0.3},
+          {"who":"mum","mood":"talk","wait":1.1}
+        ] }
+    ]
+  },
+  {
+    "id":"sinkbath","ages":[1],"type":"pool","season":"spring","time":"dusk","scene":"The clean cups watch you have a bath in the kitchen sink. A duck is involved.",
+    "stage": {
+      "view": "stove",
+      "cast": [
+        {"who":"you","at":"sink","pose":"sit_floor_tot","mood":"happy","face":"right"},
+        {"who":"mum","at":"stove_a","pose":"reach","mood":"neutral","face":"left"},
+        {"who":"gramps","at":"stove_b","pose":"idle_gramps","mood":"happy","face":"left"}
+      ],
+      "enter": [{"sound":"soft","wait":0.5},{"sound":"giggle","wait":1.4}]
+    },
+    "options": [
+      { "label":"Soak them both","cost":2,"effects":{"m":5,"g":5,"bold":1,"mood":1},"outcome":"The bulb fizzes. The cups are clean again. Nobody else is dry.","caption":"Bath night. Three people washed, one of them on purpose.",
+        "act": [
+          {"who":"you","clip":"hop","mood":"happy"},
+          {"sound":"giggle"},
+          {"who":"mum","clip":"startle","mood":"sad","wait":0.2},
+          {"who":"gramps","clip":"startle","mood":"happy","wait":0.4},
+          {"fx":"lightsout","wait":0.5},
+          {"sound":"clank","wait":0.5},
+          {"fx":"lightson","wait":0.9},
+          {"who":"mum","mood":"happy","wait":1.3}
+        ] },
+      { "label":"Give Gramps the duck","cost":1,"effects":{"g":8,"kind":1},"mark":["duck"],"memory":["duck"],"outcome":"It goes in his coat pocket, with the screws, to be looked after.","caption":"One duck, on permanent loan to a coat pocket.",
+        "act": [
+          {"who":"you","clip":"reach","mood":"happy"},
+          {"who":"gramps","clip":"reach","mood":"talk","wait":0.2},
+          {"sound":"keys","wait":0.8},
+          {"who":"mum","mood":"happy","face":"right","wait":0.6},
+          {"who":"gramps","mood":"happy","wait":1.4}
+        ] },
+      { "label":"Sit very still","cost":0,"effects":{"m":4},"outcome":"Mum rests her chin on your head. Even the tap stops to look.","caption":"Mum's chin, your head, and no one saying anything.",
+        "act": [
+          {"who":"you","mood":"neutral"},
+          {"who":"mum","clip":"hug","mood":"happy"},
+          {"who":"gramps","clip":"walk_gramps","to":"window_a","mood":"neutral","wait":0.3},
+          {"sound":"hum_mum","wait":0.6},
+          {"fx":"lampflare","wait":0.7}
+        ] }
+    ]
+  }
+]

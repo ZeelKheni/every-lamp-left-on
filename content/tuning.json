@@ -1,0 +1,114 @@
+{
+  "values": {
+    "puff": { "min": 0, "max": 3, "start": 0 },
+    "health": { "min": 1, "max": 10, "start": 7 },
+    "jar": { "min": 0, "max": 10, "start": 5 },
+    "mood": { "min": -3, "max": 3, "start": 1 },
+    "m": { "min": 0, "max": 100, "start": 50 },
+    "d": { "min": 0, "max": 100, "start": 50 },
+    "p": { "min": 0, "max": 100, "start": 50 },
+    "g": { "min": 0, "max": 100, "start": 50 },
+    "bold": { "min": 0, "max": 10, "start": 0 },
+    "kind": { "min": 0, "max": 10, "start": 0 },
+    "curious": { "min": 0, "max": 10, "start": 0 }
+  },
+  "names": ["Wren", "Tobin", "Marnie", "Ellis", "Juna", "Caro", "Fenn", "Idris", "Lio", "Nell", "Ravi", "Sorrel"],
+  "startJar": [4, 6],
+  "lastAge": 6,
+  "puffRefill": [3, 2, 2, 2, 2, 2, 1],
+  "lowHealth": 3,
+  "dadAwayHand": 45,
+  "drift": [
+    { "ages": [3, 4, 5], "needs": { "shoe": "go" }, "effects": { "d": -6 } },
+    { "ages": [2], "needs": { "shoe": "go" }, "effects": { "mood": -1 } },
+    { "ages": [5], "needs": { "shoe": "go", "d": { "max": 60 } }, "effects": { "mood": -1 } },
+    { "ages": [4], "needs": { "shoe": "stay" }, "effects": { "mood": -1 } },
+    { "ages": [3, 5], "needs": { "jar": { "max": 3 } }, "effects": { "mood": -1 } }
+  ],
+  "plan": {
+    "0": ["arrive", "pool", "pool"],
+    "1": ["steps", "pool", "shoe"],
+    "2": ["branch", "pool"],
+    "3": ["pool", "boilerbird"],
+    "4": ["kettle", "branch"],
+    "5": ["fernside", "pool", "branch"],
+    "6": ["firstday"]
+  },
+  "catalogue": {
+    "arrive": "fixed", "steps": "fixed", "shoe": "fixed", "boilerbird": "fixed", "kettle": "fixed", "fernside": "fixed", "firstday": "fixed",
+    "busdad_s": "stay", "jar_s": "stay", "radiator_s": "stay", "postcard_g": "go", "visit_g": "go", "toosmall_g": "go",
+    "nightwail": "pool", "tooth": "pool", "crawl": "pool", "forsale": "pool", "word": "pool", "sinkbath": "pool", "powercut": "pool", "jumper": "pool",
+    "earache": "pool", "wallpaper": "pool", "undersink": "pool", "paintover": "pool", "haircut": "pool", "posysecret": "pool"
+  },
+  "timing": { "outcomeSeconds": 4, "ageChangeSeconds": 4, "ghostHandSeconds": 6, "introClearSeconds": 5, "drawSeconds": 12 },
+  "album": {
+    "always": ["arrive", "shoe", "fernside", "radiator_s", "toosmall_g"],
+    "never": ["steps", "boilerbird", "kettle", "firstday"],
+    "extra": 2,
+    "tease": [
+      { "needs": { "shoe": "stay" }, "line": "At nineteen, a boat sounds three notes. Dad looks at you, not the window." },
+      { "needs": { "shoe": "go" }, "line": "At nineteen, you pack a suitcase. You know exactly how it is done." },
+      { "needs": { "key": true }, "line": "One day, a door in an empty shop. Your key turns." },
+      { "trait": "bold", "line": "Someone dares you." },
+      { "trait": "kind", "line": "Someone needs you." },
+      { "trait": "curious", "line": "Someone hides something from you." }
+    ],
+    "closing": "The rest of this life isn't written yet."
+  },
+  "weave": {
+    "countries": ["us", "it", "jp"],
+    "homes": { "a": { "jar": [2, 4] }, "b": { "jar": [6, 8] } },
+    "relations": {
+      "parent": { "bases": { "she": ["small", "round"], "he": ["tall", "round"] } },
+      "grandparent": { "bases": { "she": ["small", "round"], "he": ["round", "tall"] }, "old": true },
+      "sibling": { "bases": { "she": ["kid"], "he": ["kid"] } },
+      "youngrelative": { "bases": { "she": ["small"], "he": ["tall"] } },
+      "friend": { "bases": { "she": ["small", "round"], "he": ["tall", "round"] } },
+      "neighbour": { "bases": { "she": ["small", "round"], "he": ["tall", "round"] } }
+    },
+    "families": {
+      "pair": { "child": true, "roles": { "main": { "as": "parent" }, "grown": { "as": "parent" }, "kin": { "as": "sibling", "blood": true, "older": 5 } } },
+      "solo": { "child": true, "roles": { "main": { "as": "parent" }, "grown": { "as": "friend" }, "kin": { "as": "sibling", "blood": true, "older": 8 } } },
+      "elders": { "roles": { "main": { "as": "grandparent", "sex": "she" }, "grown": { "as": "grandparent", "sex": "he" }, "kin": { "as": "parent", "blood": true, "outfit": "coat" } } },
+      "full": { "roles": { "main": { "as": "parent" }, "grown": { "as": "grandparent", "blood": true }, "kin": { "as": "youngrelative", "blood": true } } },
+      "twins": { "child": true, "roles": { "main": { "as": "parent" }, "grown": { "as": "parent" }, "kin": { "as": "sibling", "twin": true } } },
+      "chosen": { "freeLooks": true, "roles": { "main": { "as": "parent" }, "grown": { "as": "parent" }, "kin": { "as": "grandparent", "blood": true } } }
+    },
+    "everywhere": { "out": { "as": "neighbour" }, "guest": { "as": "youngrelative", "blood": true } },
+    "wants": { "w_stall": {}, "w_exam": {}, "w_song": {}, "w_sister": {}, "w_garden": {}, "w_drive": {} },
+    "worries": {
+      "money": { "birthday": { "ages": [2, 4], "effects": { "jar": -1 } } },
+      "nights": { "needs": { "not": { "family": "solo" } } }, "cough": { "alwaysEases": true }, "notice": {}, "quiet": {}
+    },
+    "gifts": { "ear": { "tag": "sound" }, "hands": { "tag": "make" }, "faces": { "tag": "people" } },
+    "difficulties": { "chest": {}, "sleep": {}, "tummy": {} },
+    "shapes": {
+      "ring": { "trade": "jar", "object": { "a": "stranger's drawings on the wall", "b": "odd stack in the open drawer" } },
+      "finger": { "needs": { "child": true }, "trade": "time", "object": { "a": "kin's empty chair, small repaired things", "b": "treasure with glue lines, string on cupboards" } },
+      "tin": { "trade": "jar", "object": { "a": "blue tin under the bed", "b": "something new and needed" } },
+      "note": { "trade": "jar", "object": { "a": "instrument case by the door", "b": "clean rectangle on the wall" } },
+      "tree": { "trade": "jar", "object": { "a": "leaf shadow over the room", "b": "bench, bare light, a fence" } },
+      "clock": { "trade": "jar", "object": { "a": "huge clock in the corner", "b": "pale tall shape on the wall, a proper cot" } }
+    },
+    "plan": {
+      "0": ["arrival", "shared"], "1": ["shared", "early"], "2": ["country", "shared"], "3": ["country", "shared"],
+      "4": ["country", "shared"], "5": ["country", "secret", "return"], "6": ["firstday"]
+    },
+    "wildChance": 0.25, "wildAge": 4,
+    "spare": { "min": -6, "max": 6 }, "wantAt": 1,
+    "ease": { "mood": 1, "jar": 5 },
+    "health": {
+      "coldJar": 2, "coughAge": 3, "difficultyAges": [2, 4], "after": 5,
+      "words": { "rested": "well rested", "worn": "worn out", "wornAgain": ["up too late", "out of breath", "too much at once", "running on crumbs"], "cold": "cold house", "cough": "caught a cough", "chest": "wheezy chest", "sleep": "no sleep", "tummy": "sore tummy", "bed": "a week in bed" }
+    },
+    "flags": {
+      "country": ["us", "it", "jp"], "home": ["a", "b"], "family": ["pair", "solo", "elders", "full", "twins", "chosen"], "child": [true, false],
+      "want": ["w_stall", "w_exam", "w_song", "w_sister", "w_garden", "w_drive"], "worry": ["money", "nights", "cough", "notice", "quiet"],
+      "secret": ["sec_work", "sec_read", "sec_night", "sec_bag"], "shape": ["ring", "finger", "tin", "note", "tree", "clock"],
+      "wild": [false, "wild_stone", "wild_double"], "gift": ["ear", "hands", "faces"], "difficulty": ["chest", "sleep", "tummy"], "branch": ["a", "b"]
+    },
+    "props": ["phone", "cards_old", "chip", "tin", "photos", "instrument", "seedling", "twig", "clock", "letters", "envelope", "stone", "coat_kin", "bag", "glasses", "cloth_warm", "treat", "meal", "toy",
+      "blanket", "basket", "stocking", "playing_cards", "tooth", "paper_mask", "beans", "rain_doll", "sparkler", "small_shoes", "stamp_card", "split_step", "root",
+      "washer", "monster_head", "dishes", "pack_us", "pack_it", "pack_jp", "school_bus", "far_bus", "yard_things", "hat_yellow", "hat_prof", "glasses_up", "shades", "broom", "scissors", "cape", "pots", "sauce_table", "sauce_pot", "bath_pot", "wood_spoon", "pan", "slab", "tag", "list", "boot", "name_cards", "money", "hanky", "crayon", "blanket_lump", "jumper", "shards", "trowel_up", "shoe_row", "door_paper", "double", "you_held"]
+  }
+}

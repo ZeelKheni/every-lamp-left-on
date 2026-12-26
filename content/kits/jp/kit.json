@@ -1,0 +1,17 @@
+{
+  "id": "jp",
+  "name": "Japan",
+  "illnessJar": 1,
+  "floorSeats": ["chair", "table_l", "table_r", "table_back"],
+  "names": {"you":["Himari","Tsumugi","Mashiro","Rin","Hina","Koharu","Iroha","Kotoha","Julia","Minato","Iori","Yuito","Ren","Saku","Haruto","Sui","Minh"],"other":{"she":["Mika","Chie","Kaori","Megumi","Aya","Nao","Mio","Asami","Marina","Linh"],"he":["Kenta","Naoki","Satoru","Kazuya","Yosuke","Tatsuya","Makoto","Rafael","Duc"]},"surname":["Suzuki","Watanabe","Ito","Yamamoto","Terada","Matsushita","Silva","Santos","Nguyen","Reyes"]},
+  "calls": {"parent":{"she":["Mama","Okaasan","Mamãe"],"he":["Papa","Otousan","Papai"]},"grandparent":{"she":["Baaba","Obaachan","Vovó"],"he":["Jiiji","Ojiichan","Vovô"]},"sibling":{"she":["{name}"],"he":["{name}"]},"friend":{"she":["{name}"],"he":["{name}"]},"youngrelative":{"she":["{name}-chan"],"he":["{name}-niichan"]},"neighbour":{"she":["{surname}-san"],"he":["{surname}-san"]}},
+  "groups": {
+    "japanese": {"surname":["Suzuki","Watanabe","Ito","Yamamoto","Terada","Matsushita"],"you":["Himari","Tsumugi","Mashiro","Rin","Hina","Koharu","Iroha","Kotoha","Minato","Iori","Yuito","Ren","Saku","Haruto","Sui"],"other":{"she":["Mika","Chie","Kaori","Megumi","Aya","Nao","Mio","Asami"],"he":["Kenta","Naoki","Satoru","Kazuya","Yosuke","Tatsuya","Makoto"]},"calls":{"parent":{"she":["Mama","Okaasan"],"he":["Papa","Otousan"]},"grandparent":{"she":["Baaba","Obaachan"],"he":["Jiiji","Ojiichan"]},"youngrelative":{"she":["{name}-chan"],"he":["{name}-niichan"]}}},
+    "portuguese": {"surname":["Silva","Santos"],"you":["Julia","Rafaela","Lucas","Gabriel"],"other":{"she":["Marina","Aline","Bruna"],"he":["Rafael","Thiago","Caio"]},"calls":{"parent":{"she":["Mamãe","Mãe"],"he":["Papai","Pai"]},"grandparent":{"she":["Vovó"],"he":["Vovô"]},"youngrelative":{"she":["Tia {name}"],"he":["Tio {name}"]}}},
+    "vietnamese": {"surname":["Nguyen"],"you":["Minh","Mai","Khanh","Bao"],"other":{"she":["Linh","Hoa","Thu"],"he":["Duc","Nam","Tuan"]},"calls":{"parent":{"she":["Mẹ","Má"],"he":["Bố","Ba"]},"grandparent":{"she":["Bà"],"he":["Ông"]},"youngrelative":{"she":["Cô {name}"],"he":["Chú {name}"]}}},
+    "filipino": {"surname":["Reyes"],"you":["Julia","Althea","Miguel","Rafael"],"other":{"she":["Marisol","Liza","Jenny"],"he":["Paolo","Ramon","Dante"]},"calls":{"parent":{"she":["Mama","Nanay"],"he":["Papa","Tatay"]},"grandparent":{"she":["Lola"],"he":["Lolo"]},"youngrelative":{"she":["Tita {name}"],"he":["Tito {name}"]}}}
+  },
+  "words": {"treat":["a mandarin"],"meal":["curry","miso soup"],"toy":["toy train"],"treasure":["tea bowl"],"street":["the lane"]},
+  "looks": {"skins":[0,1,2,3,4,5,6,7],"hair":[0,1,2,3,4],"grey":5,"styles":{"she":["crop","fringe","bob","long","wavy","ponytail","bun","knot","plaits","curls","afro","locs"],"he":["crop","side","fringe","wavy","curls","afro","locs"]},"youStyles":["curly","straight","wavy"],"tops":[0,1,2,3,4,5],"bottoms":[0,1],"extras":{"she":["glasses","apron"],"he":["glasses","moustache","beard","apron"]}},
+  "homes": {"a":{"name":"Flat in a block"},"b":{"name":"Two-storey house"}}
+}

@@ -1,0 +1,17 @@
+{
+  "id": "it",
+  "name": "Italy",
+  "illnessJar": 1,
+  "floorSeats": [],
+  "names": {"you":["Sofia","Aurora","Ginevra","Vittoria","Giulia","Sara","Amira","Nour","Inaya","Leonardo","Edoardo","Tommaso","Mattia","Luca","Adam","Rayan"],"other":{"she":["Elena","Paola","Chiara","Silvia","Marta","Ioana","Samira","Lucia","Federica","Mei"],"he":["Davide","Stefano","Riccardo","Karim","Ionut","Pietro","Omar","Filippo","Bruno"]},"surname":["Ferrari","Rossi","Bianchi","Barbieri","Lugli","Malagoli","Hussain","Popescu","Chen"]},
+  "calls": {"parent":{"she":["Mamma","Mami","Ammi"],"he":["Papà","Babbo","Abbu"]},"grandparent":{"she":["Nonna","Nonna {name}"],"he":["Nonno","Nonno {name}"]},"sibling":{"she":["{name}"],"he":["{name}"]},"friend":{"she":["{name}"],"he":["{name}"]},"youngrelative":{"she":["Zia {name}"],"he":["Zio {name}"]},"neighbour":{"she":["Signora {surname}"],"he":["Signor {surname}"]}},
+  "groups": {
+    "italian": {"surname":["Ferrari","Rossi","Bianchi","Barbieri","Lugli","Malagoli"],"you":["Sofia","Aurora","Ginevra","Vittoria","Giulia","Sara","Leonardo","Edoardo","Tommaso","Mattia","Luca"],"other":{"she":["Elena","Paola","Chiara","Silvia","Marta","Lucia","Federica"],"he":["Davide","Stefano","Riccardo","Pietro","Filippo","Bruno"]},"calls":{"parent":{"she":["Mamma","Mami"],"he":["Papà","Babbo"]},"grandparent":{"she":["Nonna","Nonna {name}"],"he":["Nonno","Nonno {name}"]},"youngrelative":{"she":["Zia {name}"],"he":["Zio {name}"]}}},
+    "urdu": {"surname":["Hussain"],"you":["Amira","Nour","Inaya","Sara","Adam","Rayan"],"other":{"she":["Samira","Amina","Nadia"],"he":["Karim","Omar","Bilal"]},"calls":{"parent":{"she":["Ammi","Mama"],"he":["Abbu","Baba"]},"grandparent":{"she":["Dadi","Nani"],"he":["Dada","Nana"]},"youngrelative":{"she":["Khala {name}"],"he":["Chacha {name}"]}}},
+    "romanian": {"surname":["Popescu"],"you":["Sofia","Sara","Luca","Adam"],"other":{"she":["Ioana","Elena","Mihaela"],"he":["Ionut","Andrei","Radu"]},"calls":{"parent":{"she":["Mama","Mami"],"he":["Tata","Tati"]},"grandparent":{"she":["Bunica"],"he":["Bunicul"]},"youngrelative":{"she":["Tanti {name}"],"he":["Unchiul {name}"]}}},
+    "chinese": {"surname":["Chen"],"you":["Giulia","Sofia","Luca","Leonardo"],"other":{"she":["Mei","Lan","Xia"],"he":["Wei","Jun","Hao"]},"calls":{"parent":{"she":["Mama","Ma"],"he":["Baba","Ba"]},"grandparent":{"she":["Nainai","Popo"],"he":["Yeye","Gonggong"]},"youngrelative":{"she":["{name} Ayi"],"he":["{name} Shushu"]}}}
+  },
+  "words": {"treat":["a biscuit"],"meal":["soup","broth"],"toy":["wooden car"],"treasure":["coffee set"],"street":["the courtyard"]},
+  "looks": {"skins":[0,1,2,3,4,5,6,7],"hair":[0,1,2,3,4],"grey":5,"styles":{"she":["crop","fringe","bob","long","wavy","ponytail","bun","knot","plaits","curls","afro","locs"],"he":["crop","side","fringe","wavy","curls","afro","locs"]},"youStyles":["curly","straight","wavy"],"tops":[0,1,2,3,4,5],"bottoms":[0,1],"extras":{"she":["glasses","apron"],"he":["glasses","moustache","beard","apron"]}},
+  "homes": {"a":{"name":"Flat in a block"},"b":{"name":"Old brick house"}}
+}

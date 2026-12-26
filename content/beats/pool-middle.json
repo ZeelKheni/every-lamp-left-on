@@ -1,0 +1,195 @@
+[
+  {
+    "id":"powercut","ages":[2],"type":"pool","season":"winter","time":"night","scene":"First the lights go. Posy is brave about it, right up to the second bang.",
+    "stage": {
+      "view": "window",
+      "cast": [
+        {"who":"posy","at":"window_a","pose":"idle_posy","mood":"happy","face":"right","outfit":"torch"},
+        {"who":"you","at":"bed_a","pose":"idle_you","mood":"neutral","face":"left"},
+        {"who":"mum","at":"chair","pose":"sit","mood":"neutral","face":"left"},
+        {"who":"dad","at":"table_back","pose":"idle_dad","mood":"neutral","face":"right","needs":{"shoe":"stay"}}
+      ],
+      "enter": [{"fx":"lightsout","wait":0.3},{"fx":"thunder","wait":0.6},{"who":"posy","mood":"talk","wait":1.1},{"fx":"thunder","wait":3.7},{"who":"posy","clip":"startle","mood":"sad","wait":3.8}]
+    },
+    "options": [
+      { "label":"Give her your blanket","cost":1,"effects":{"p":12,"kind":1,"health":-1},"memory":["thunder"],"outcome":"She wears it as a cape. Your toes would like it noted.","caption":"One blanket, two owners, and a very cold set of toes.",
+        "act": [
+          {"who":"you","clip":"walk","to":"chair_a","mood":"happy"},
+          {"who":"you","clip":"reach","mood":"happy","wait":0.85,"face":"left"},
+          {"who":"posy","clip":"kneel_kid","mood":"happy","wait":0.9},
+          {"sound":"soft","wait":0.9},
+          {"fx":"lightson","wait":1.9}
+        ] },
+      { "label":"Growl at the thunder","cost":2,"effects":{"bold":2,"p":6},"memory":["thunder"],"outcome":"You growl. Posy growls. The thunder goes off to bother somebody else.","caption":"The storm that two of you saw off, by growling.",
+        "act": [
+          {"who":"you","clip":"growl","mood":"talk"},
+          {"sound":"thunder","wait":0.2},
+          {"who":"posy","clip":"growl","mood":"talk","wait":0.6},
+          {"who":"mum","mood":"happy","wait":0.8},
+          {"who":"dad","mood":"happy","wait":0.8},
+          {"fx":"lightson","wait":1.9}
+        ] },
+      { "label":"Crawl into Mum's lap","cost":0,"effects":{"m":5},"outcome":"One chair, three people, six cold feet. It turns out they fit.","caption":"Three in one chair until the lights came home.",
+        "act": [
+          {"who":"you","clip":"walk","to":"chair_a","mood":"happy"},
+          {"who":"posy","clip":"walk_posy","to":"window_b","mood":"happy","wait":0.4},
+          {"who":"mum","clip":"lift","mood":"happy","wait":0.7},
+          {"sound":"hum_mum","wait":0.8},
+          {"fx":"lightson","wait":1.9}
+        ] }
+    ]
+  },
+  {
+    "id":"jumper","ages":[2],"type":"pool","season":"spring","time":"day","scene":"Gramps has knitted you a jumper. It took him all winter. It is made of bees.",
+    "stage": {
+      "view": "floor",
+      "cast": [
+        {"who":"you","at":"floor_b","pose":"idle_you","mood":"sad","face":"left"},
+        {"who":"mum","at":"floor_a","pose":"kneel","mood":"happy","face":"right"},
+        {"who":"gramps","at":"chair","pose":"sit_gramps","mood":"happy","face":"left"}
+      ],
+      "enter": [{"who":"you","clip":"dance","mood":"sad","wait":0.3},{"sound":"hum_mum","wait":0.5}]
+    },
+    "options": [
+      { "label":"Take it all off","cost":2,"effects":{"bold":2,"m":-3,"mood":1},"outcome":"The whole harbour sees the whole of you. A gull looks away.","caption":"The day the ferry passengers waved back.",
+        "act": [
+          {"who":"you","clip":"walk","to":"window_a","mood":"happy"},
+          {"sound":"giggle"},
+          {"who":"mum","clip":"hop","mood":"sad","wait":0.2},
+          {"who":"gramps","mood":"talk","wait":0.6},
+          {"sound":"gull","wait":1.4}
+        ] },
+      { "label":"Wear it anyway","cost":1,"effects":{"g":8,"kind":1,"health":1},"outcome":"You itch in time with the clock. Gramps thinks you are dancing.","caption":"Dancing for Gramps, or that is how he tells it.",
+        "act": [
+          {"who":"you","clip":"dance","to":"chair_a","mood":"happy"},
+          {"who":"gramps","clip":"sit_gramps","mood":"talk","wait":0.5},
+          {"sound":"keys","wait":0.5},
+          {"sound":"keys","wait":1.1},
+          {"who":"mum","mood":"happy","wait":0.8}
+        ] },
+      { "label":"Go floppy","cost":0,"effects":{"m":2},"outcome":"You slide out like soup. Mum is left holding an empty, itchy you.","caption":"The jumper, moments after you had left it.",
+        "act": [
+          {"who":"you","clip":"lie","mood":"neutral"},
+          {"who":"mum","clip":"reach","mood":"sad","wait":0.2},
+          {"sound":"soft","wait":0.6},
+          {"who":"gramps","mood":"neutral","wait":0.6},
+          {"who":"you","mood":"happy","wait":1.3}
+        ] }
+    ]
+  },
+  {
+    "id":"earache","ages":[2,3],"type":"pool","season":"winter","time":"night","scene":"Your ear hurts, and the whole house has gone under water. Mum has left you a warm cloth.",
+    "stage": {
+      "view": "wide",
+      "cast": [
+        {"who":"you","at":"bed","pose":"sit_floor","mood":"sad","face":"left"},
+        {"who":"mum","at":"table_l","pose":"sit","mood":"sad","face":"right"},
+        {"who":"gramps","at":"table_back","pose":"idle_gramps","mood":"neutral","face":"left"},
+        {"who":"posy","at":"window_b","pose":"idle_posy","mood":"neutral","face":"right"}
+      ],
+      "enter": [{"sound":"soft","wait":0.6},{"who":"gramps","mood":"talk","wait":1.6}]
+    },
+    "touch": {"kind":"hold","item":"you","seconds":2.2,"hint":"Hold the cloth to your ear.","scene":"The water clears. \"Three customers,\" says Gramps. \"One was lost,\" says Mum. \"She was very nice about it,\" says Gramps."},
+    "options": [
+      { "label":"Take the medicine","cost":0,"effects":{"health":2},"outcome":"It tastes of pennies. Mum swallows too, to help. Then everybody can sit down.","caption":"One spoonful, two swallows. Mum did hers without a spoon.",
+        "act": [
+          {"who":"mum","clip":"walk","to":"bed_a","mood":"neutral"},
+          {"who":"mum","clip":"reach","mood":"happy","wait":1},
+          {"who":"you","mood":"happy","wait":1.4},
+          {"who":"gramps","clip":"walk_gramps","to":"chair_a","mood":"happy","wait":0.8}
+        ] },
+      { "label":"Call for Posy","cost":0,"effects":{"p":8},"outcome":"Posy comes to guard your ear, and is asleep on the floor within a minute.","caption":"Night nurse Posy, on duty for nearly a minute.",
+        "act": [
+          {"who":"you","mood":"talk"},
+          {"who":"posy","clip":"walk_posy","to":"bed_a","mood":"talk","wait":0.2},
+          {"who":"posy","clip":"lie","mood":"happy","wait":1.2},
+          {"sound":"yawn","wait":1.2},
+          {"who":"you","mood":"happy","wait":1.5}
+        ] },
+      { "label":"Keep listening","cost":0,"effects":{"curious":1},"set":{"heard":true},"memory":["shop"],"outcome":"\"One more winter,\" says Gramps. Mum counts something on her fingers, and stops early.","caption":"What the shop sounded like at night, through a warm cloth.",
+        "act": [
+          {"who":"you","mood":"neutral"},
+          {"who":"gramps","clip":"talk","mood":"sad"},
+          {"sound":"keys","wait":0.6},
+          {"who":"mum","clip":"look_away","mood":"sad","wait":1},
+          {"fx":"lampflare","wait":1.2}
+        ] }
+    ]
+  },
+  {
+    "id":"wallpaper","ages":[3],"type":"pool","season":"spring","time":"day","scene":"Here is a crayon. Here is a wall. Nobody is here.",
+    "stage": {
+      "view": "wall",
+      "cast": [
+        {"who":"you","at":"wall_a","pose":"reach","mood":"happy","face":"right"},
+        {"who":"mum","at":"floor_a","pose":"idle_mum","mood":"neutral","face":"right"}
+      ],
+      "enter": [{"who":"you","face":"left","wait":0.8},{"who":"you","face":"right","wait":1.8},{"sound":"pencil","wait":2}]
+    },
+    "touch": {"kind":"draw","surface":"wall_right","seconds":12,"hint":"Draw on the wall with your finger.","act":[{"sound":"pencil"},{"who":"you","clip":"idle_you","mood":"happy"}]},
+    "options": [
+      { "label":"Make it everyone","cost":1,"effects":{"curious":2,"m":3},"set":{"drawn":true},"mark":["drawing"],"memory":["drawing"],"outcome":"That one is Mum. That one is also Mum. She finds herself twice.","caption":"A portrait of the family, by its shortest member.",
+        "act": [
+          {"who":"you","clip":"reach","mood":"talk"},
+          {"sound":"pencil"},
+          {"who":"mum","clip":"walk","to":"bed_a","mood":"sad"},
+          {"who":"mum","mood":"happy","wait":1.7}
+        ] },
+      { "label":"Hide it behind the bed","cost":1,"effects":{"bold":1},"set":{"drawn":true},"mark":["drawing_bed"],"memory":["drawing"],"outcome":"Only the edge shows. You ask the wall to keep quiet.","caption":"A private exhibition, behind the bed. One visitor.",
+        "act": [
+          {"view":"bed"},
+          {"who":"you","clip":"walk","to":"bed_a","mood":"neutral"},
+          {"who":"you","clip":"kneel_kid","mood":"happy","wait":1.1},
+          {"sound":"pencil","wait":0.9}
+        ] },
+      { "label":"Eat the crayon","cost":0,"effects":{"health":-1,"mood":1},"outcome":"Orange is not a flavour after all. Your teeth say otherwise for days.","caption":"Orange teeth, no crayon, no regrets.",
+        "act": [
+          {"who":"you","clip":"hold","mood":"happy"},
+          {"sound":"soft","wait":0.3},
+          {"sound":"giggle","wait":1},
+          {"who":"mum","clip":"walk","to":"bed_a","mood":"neutral"},
+          {"who":"mum","mood":"happy","wait":1.4}
+        ] }
+    ]
+  },
+  {
+    "id":"undersink","ages":[3],"type":"pool","season":"autumn","time":"dusk","scene":"Mr Plum lives under the sink. He isn't there today. He is also hungry.",
+    "stage": {
+      "view": "stove",
+      "cast": [
+        {"who":"you","at":"lamp_a","pose":"kneel_kid","mood":"talk","face":"left"},
+        {"who":"posy","at":"stove_b","pose":"idle_posy","mood":"neutral","face":"left"},
+        {"who":"mum","at":"table_r","pose":"idle_mum","mood":"neutral","face":"left"}
+      ],
+      "enter": [{"sound":"knock","wait":1},{"sound":"knock","wait":1.3},{"who":"posy","mood":"happy","wait":1.8}]
+    },
+    "options": [
+      { "label":"Leave him toast","cost":1,"effects":{"kind":1,"m":4},"memory":["plum"],"outcome":"By morning the toast is gone. Mum has crumbs and no idea.","caption":"Mr Plum sends his thanks for the toast.",
+        "act": [
+          {"who":"you","clip":"reach","mood":"happy"},
+          {"sound":"soft","wait":0.4},
+          {"view":"wide","wait":0.4},
+          {"fx":"lightsout","wait":0.8},
+          {"who":"mum","mood":"happy","wait":1.4},
+          {"fx":"lightson","wait":1.8}
+        ] },
+      { "label":"Introduce Posy","cost":1,"effects":{"p":10},"memory":["plum"],"outcome":"Posy interviews him for an hour. Shy, she reports, but good on drains.","caption":"Posy and Mr Plum, getting on without you.",
+        "act": [
+          {"who":"you","clip":"walk","to":"door_b","mood":"happy"},
+          {"who":"posy","clip":"walk_posy","to":"stove_a","mood":"talk"},
+          {"who":"posy","clip":"kneel_kid","mood":"talk","wait":0.6},
+          {"sound":"hum_posy","wait":0.6},
+          {"sound":"knock","wait":1.3},
+          {"who":"you","mood":"happy","face":"right","wait":1}
+        ] },
+      { "label":"Blame him","cost":0,"effects":{"bold":1,"m":-3},"memory":["plum"],"outcome":"It was Mr Plum who broke the cup. Mum asks how tall he is.","caption":"Wanted for one cup: Mr Plum. Height unknown.",
+        "act": [
+          {"sound":"clank"},
+          {"who":"you","clip":"talk","face":"right","mood":"talk"},
+          {"who":"posy","clip":"startle","mood":"happy","wait":0.1},
+          {"view":"table","wait":0.4},
+          {"who":"mum","clip":"talk","mood":"sad","wait":0.9}
+        ] }
+    ]
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "hug": [ { "who": "$who", "clip": "walk", "to": "$whom", "mood": "happy" }, { "who": "$who", "clip": "embrace", "wait": 0.6 }, { "who": "$whom", "mood": "happy", "wait": 0.7 }, { "who": "$whom", "clip": "embrace", "wait": 0.7, "needs": { "age": { "min": 1 } } } ],
+  "laugh": [ { "who": "$who", "clip": "guffaw", "mood": "happy" } ],
+  "turn_away": [ { "who": "$who", "clip": "turn_back", "mood": "sad" } ],
+  "give": [ { "who": "$who", "clip": "offer", "mood": "happy" }, { "prop": "$object", "to": "$whom.handR", "wait": 0.5 }, { "who": "$whom", "clip": "receive", "mood": "happy", "wait": 0.6 } ],
+  "take": [ { "who": "$who", "clip": "grab" }, { "prop": "$object", "to": "$who.handR", "wait": 0.3 } ],
+  "run_to": [ { "who": "$who", "clip": "walk", "to": "$whom", "mood": "happy" }, { "who": "$who", "clip": "arms_open", "wait": 0.7 } ],
+  "sit": [ { "who": "$who", "clip": "sit_floor", "wait": 0.2 } ],
+  "search": [ { "who": "$who", "clip": "search", "mood": "neutral" } ],
+  "leave": [ { "who": "$who", "clip": "walk", "to": "door", "mood": "sad" }, { "who": "$who", "hide": true, "wait": 1.8 } ],
+  "wake": [ { "who": "$who", "clip": "wake", "mood": "talk" }, { "who": "$who", "mood": "neutral", "wait": 1.7 } ],
+  "dance": [ { "who": "$who", "clip": "dance", "mood": "happy" } ],
+  "hush": [ { "who": "$who", "clip": "hush", "mood": "talk" } ],
+  "cheer": [ { "who": "$who", "clip": "cheer", "mood": "happy" } ],
+  "point": [ { "who": "$who", "clip": "point", "mood": "talk" } ],
+  "hide_low": [ { "who": "$who", "clip": "hide_low", "mood": "sad" } ]
+}

@@ -1,0 +1,501 @@
+[
+  {
+    "id": "boilerbird",
+    "ages": [ 3 ],
+    "type": "fixed",
+    "season": "summer",
+    "time": "day",
+    "scene": "Gramps is pointing at the kettle. \"Pass me the,\" he says. \"The. The boiler bird.\"",
+    "stage": {
+      "view": "stove",
+      "cast": [
+        { "who": "gramps", "at": "stove_b", "pose": "reach", "mood": "talk", "face": "left" },
+        { "who": "you", "at": "stove_a", "pose": "idle_you", "face": "right" },
+        { "who": "mum", "at": "door_b", "pose": "idle_mum", "face": "right" }
+      ],
+      "enter": [ { "sound": "kettle", "wait": 0.4 } ]
+    },
+    "options": [
+      {
+        "label": "Whistle like one",
+        "cost": 1,
+        "effects": { "g": 10, "mood": 1 },
+        "memory": [ "gramps" ],
+        "outcome": "You both come to the boil. Mum looks round for the kettle.",
+        "act": [
+          { "who": "you", "clip": "sing", "mood": "happy" },
+          { "sound": "kettle" },
+          { "who": "gramps", "clip": "laugh", "mood": "happy", "wait": 0.4 },
+          { "sound": "kettle", "wait": 0.7 },
+          { "who": "mum", "clip": "laugh", "mood": "happy", "wait": 0.9 }
+        ]
+      },
+      {
+        "label": "Say \"kettle\"",
+        "cost": 0,
+        "effects": { "curious": 1, "g": 2 },
+        "memory": [ "gramps" ],
+        "outcome": "\"Kettle,\" he says, and writes it on his hand, quite small.",
+        "act": [
+          { "who": "you", "clip": "reach", "mood": "talk", "face": "left" },
+          { "who": "gramps", "clip": "quiet", "mood": "sad", "wait": 0.6 },
+          { "who": "mum", "clip": "quiet", "mood": "sad", "wait": 0.8 },
+          { "sound": "pencil", "wait": 1 }
+        ]
+      },
+      {
+        "label": "Draw him the bird",
+        "cost": 1,
+        "effects": { "g": 8, "kind": 1 },
+        "mark": [ "bird" ],
+        "memory": [ "gramps" ],
+        "outcome": "A beak, a spout, two feet. He pins it by the stove.",
+        "act": [
+          { "sound": "pencil" },
+          { "who": "you", "clip": "kneel_kid", "mood": "happy" },
+          { "who": "you", "to": "table_l" },
+          { "who": "gramps", "clip": "reach", "mood": "happy", "wait": 0.8 },
+          { "who": "gramps", "to": "stove_a", "wait": 0.8 },
+          { "sound": "paper", "wait": 1.4 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kettle",
+    "ages": [ 4 ],
+    "type": "fixed",
+    "season": "winter",
+    "time": "day",
+    "scene": "The kettle has boiled dry and gone black. Gramps says it does that. \"Our secret, Captain.\"",
+    "stage": {
+      "view": "stove",
+      "cast": [
+        { "who": "gramps", "at": "stove_b", "pose": "reach", "mood": "sad", "face": "left" },
+        { "who": "you", "at": "table_l", "pose": "idle_you", "face": "right" },
+        { "who": "mum", "at": "door", "pose": "idle_mum", "face": "right" }
+      ],
+      "enter": [ { "who": "mum", "hide": true }, { "sound": "kettle" }, { "sound": "clank", "wait": 1 } ]
+    },
+    "options": [
+      {
+        "label": "Shout for Mum",
+        "cost": 1,
+        "effects": { "m": 6, "g": -6, "health": 1 },
+        "memory": [ "gramps" ],
+        "outcome": "She comes up two stairs at a time, and holds both his hands.",
+        "act": [
+          { "who": "mum", "hide": false },
+          { "who": "you", "clip": "wave", "mood": "talk" },
+          { "who": "you", "to": "door_b", "clip": "walk" },
+          { "who": "you", "face": "right", "wait": 0.6 },
+          { "sound": "door" },
+          { "who": "mum", "clip": "hug", "mood": "sad", "wait": 0.1 },
+          { "who": "mum", "to": "stove_a", "clip": "walk", "wait": 0.1 },
+          { "who": "gramps", "clip": "quiet", "mood": "sad", "wait": 0.8 }
+        ]
+      },
+      {
+        "label": "Keep his secret",
+        "cost": 0,
+        "effects": { "g": 10 },
+        "set": { "secret": true },
+        "memory": [ "gramps", "secret" ],
+        "outcome": "He opens the window. Snow comes in. The smell does not go out.",
+        "act": [
+          { "view": "window" },
+          { "who": "gramps", "clip": "reach", "mood": "happy" },
+          { "who": "gramps", "to": "window_a", "clip": "walk_gramps" },
+          { "who": "you", "clip": "look_away" },
+          { "who": "you", "to": "table_back", "clip": "walk", "wait": 0.2 },
+          { "sound": "clank", "wait": 1 }
+        ]
+      },
+      {
+        "label": "Take his hand",
+        "cost": 1,
+        "effects": { "g": 8, "kind": 1 },
+        "memory": [ "gramps" ],
+        "outcome": "You take him down to Mum. He tells her himself.",
+        "act": [
+          { "who": "mum", "hide": true },
+          { "view": "door" },
+          { "who": "you", "clip": "reach" },
+          { "who": "you", "to": "door", "clip": "walk" },
+          { "who": "gramps", "clip": "quiet", "mood": "neutral", "wait": 0.2 },
+          { "who": "gramps", "to": "door_b", "clip": "walk_gramps", "wait": 0.2 },
+          { "sound": "keys", "wait": 0.6 },
+          { "sound": "door", "wait": 1.6 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fernside",
+    "ages": [ 5 ],
+    "type": "fixed",
+    "season": "winter",
+    "time": "dawn",
+    "scene": "Gramps gives you a key. He can't think what it opens. \"You'll find out, Captain,\" he says.",
+    "stage": {
+      "view": "wide",
+      "cast": [
+        { "who": "gramps", "at": "floor_b", "pose": "reach", "outfit": "coat", "mood": "happy", "face": "left" },
+        { "who": "you", "at": "floor_a", "pose": "idle_you", "face": "right" },
+        { "who": "mum", "at": "lamp_a", "pose": "quiet", "mood": "sad", "face": "right" },
+        { "who": "posy", "at": "wall_a", "pose": "quiet", "mood": "sad", "face": "left" },
+        { "who": "dad", "at": "stove_b", "pose": "quiet", "face": "right", "needs": { "shoe": "stay" } }
+      ],
+      "props": [ { "id": "key", "at": "gramps.handR" } ],
+      "enter": [ { "sound": "keys", "wait": 0.7 }, { "prop": "key", "to": "you.handR", "wait": 1.2 } ]
+    },
+    "options": [
+      {
+        "label": "Hold his sleeve",
+        "cost": 1,
+        "effects": { "g": 10, "kind": 1 },
+        "set": { "key": true, "goodbye": "sleeve" },
+        "mark": [ "empty_chair" ],
+        "memory": [ "gramps" ],
+        "outcome": "He lets you hold it all the way to the door.",
+        "caption": "The morning Gramps moved to Fernside. It is two buses away.",
+        "act": [
+          { "who": "you", "clip": "reach" },
+          { "who": "you", "to": "floor_item", "clip": "walk" },
+          { "who": "you", "face": "right", "wait": 0.6 },
+          { "who": "gramps", "clip": "quiet", "mood": "happy", "wait": 0.5 }
+        ]
+      },
+      {
+        "label": "Carry his bag",
+        "cost": 1,
+        "effects": { "g": 8, "bold": 1 },
+        "set": { "key": true, "goodbye": "bag" },
+        "mark": [ "empty_chair" ],
+        "memory": [ "gramps" ],
+        "outcome": "It is mostly keys. You do not put it down once.",
+        "caption": "One bag, mostly keys. You carried it as far as the first bus.",
+        "act": [
+          { "who": "you", "clip": "hold" },
+          { "who": "you", "to": "door_a", "clip": "walk" },
+          { "who": "gramps", "clip": "laugh", "mood": "happy" },
+          { "sound": "keys", "wait": 0.3 },
+          { "sound": "keys", "wait": 1 }
+        ]
+      },
+      {
+        "label": "Look at his chair",
+        "cost": 0,
+        "effects": { "g": 4, "curious": 1 },
+        "set": { "key": true, "goodbye": "chair" },
+        "mark": [ "empty_chair" ],
+        "memory": [ "gramps" ],
+        "outcome": "It has a dent the exact shape of him.",
+        "caption": "His chair. Nobody has said not to sit in it. Nobody does.",
+        "act": [
+          { "view": "window" },
+          { "who": "you", "clip": "quiet", "mood": "sad" },
+          { "who": "you", "to": "chair_a", "clip": "walk" },
+          { "who": "you", "face": "right", "wait": 1.8 },
+          { "who": "gramps", "clip": "quiet", "mood": "sad" }
+        ]
+      }
+    ],
+    "after": {
+      "quiet": 6,
+      "act": [
+        { "view": "wide" },
+        { "who": "gramps", "clip": "quiet" },
+        { "who": "gramps", "to": "door_a", "clip": "walk_gramps", "wait": 0.4 },
+        { "who": "you", "to": "floor_a", "clip": "walk", "wait": 0.4, "needs": { "goodbye": "sleeve" } },
+        { "who": "you", "face": "left", "wait": 1.4, "needs": { "goodbye": "sleeve" } },
+        { "who": "you", "to": "door_a", "clip": "walk", "wait": 3, "needs": { "goodbye": "sleeve" } },
+        { "who": "you", "to": "door_b", "clip": "walk", "wait": 0.2, "needs": { "goodbye": "bag" } },
+        { "who": "gramps", "to": "door", "clip": "walk_gramps", "wait": 2.5 },
+        { "sound": "door", "wait": 3.4 },
+        { "who": "gramps", "hide": true, "wait": 3.7 },
+        { "prop": "key", "to": "rack", "wait": 2.9, "needs": { "goodbye": "bag" } },
+        { "who": "you", "hide": true, "wait": 3.8, "needs": { "goodbye": "bag" } },
+        { "who": "mum", "to": "stove_a", "clip": "walk", "wait": 3.5, "needs": { "secret": true } },
+        { "who": "mum", "clip": "quiet", "wait": 3.5, "needs": { "secret": true } },
+        { "who": "mum", "clip": "reach", "mood": "sad", "wait": 4.6, "needs": { "secret": true, "goodbye": "chair" } },
+        { "who": "mum", "to": "window_a", "clip": "walk", "wait": 4.6, "needs": { "secret": true, "goodbye": "chair" } },
+        { "who": "mum", "clip": "reach", "mood": "sad", "wait": 4.6, "needs": { "secret": true, "goodbye": "sleeve" } },
+        { "who": "mum", "to": "table_l", "clip": "walk", "wait": 4.6, "needs": { "secret": true, "goodbye": "sleeve" } }
+      ]
+    }
+  },
+  {
+    "id": "radiator_s",
+    "ages": [ 5 ],
+    "type": "branch",
+    "needs": { "shoe": "stay" },
+    "season": "summer",
+    "time": "dusk",
+    "scene": "Posy's marble has rolled behind the radiator. Your arm is the only one thin enough.",
+    "stage": {
+      "view": "window",
+      "cast": [
+        { "who": "you", "at": "window_a", "pose": "reach", "face": "right" },
+        { "who": "posy", "at": "wall_a", "pose": "idle_posy", "mood": "talk", "face": "left" },
+        { "who": "dad", "at": "table_back", "pose": "idle_dad", "mood": "happy", "face": "left" }
+      ],
+      "props": [ { "id": "shoe_dad", "at": "radiator" }, { "id": "paper_boat", "at": "chair" } ],
+      "enter": [ { "sound": "clank", "wait": 0.8 } ]
+    },
+    "touch": {
+      "kind": "pull",
+      "item": "shoe_dad",
+      "dir": "out",
+      "times": 3,
+      "hint": "Pull. Something is stuck.",
+      "skip": "Pull it out",
+      "scene": "Not a marble. Dad's shoe, furry with dust. Four summers behind the radiator. Dad has stopped talking.",
+      "act": [
+        { "fx": "echo" },
+        { "prop": "shoe_dad", "to": "you.handR" },
+        { "who": "you", "clip": "hold", "face": "left" },
+        { "who": "dad", "clip": "quiet", "mood": "sad" },
+        { "who": "posy", "mood": "neutral" },
+        { "view": "floor" },
+        { "who": "you", "to": "floor_b", "clip": "walk", "wait": 1.2 },
+        { "who": "you", "clip": "hold", "face": "left", "wait": 2.4 }
+      ]
+    },
+    "options": [
+      {
+        "label": "Say sorry",
+        "cost": 0,
+        "effects": { "d": 8, "kind": 1 },
+        "memory": [ "shoe" ],
+        "outcome": "He kisses your hair. By morning it is two small brown shoes.",
+        "caption": "School shoes, brown, patched. Made from one pair and a long time.",
+        "act": [
+          { "view": "floor" },
+          { "who": "you", "clip": "hold", "mood": "sad", "face": "right" },
+          { "who": "dad", "to": "window_a", "clip": "walk_dad" },
+          { "who": "dad", "clip": "kneel", "mood": "happy", "wait": 0.6 },
+          { "who": "dad", "to": "table_r", "clip": "walk_dad", "wait": 0.6 },
+          { "who": "dad", "face": "left", "wait": 2 }
+        ]
+      },
+      {
+        "label": "Put it on him",
+        "cost": 0,
+        "effects": { "d": 12, "mood": 1 },
+        "memory": [ "shoe" ],
+        "outcome": "It still fits. He hops. By morning he has cut it to fit you.",
+        "caption": "It fitted him once more. After that it was yours.",
+        "act": [
+          { "view": "floor" },
+          { "who": "you", "clip": "reach", "face": "right" },
+          { "who": "dad", "to": "window_a", "clip": "walk_dad", "mood": "happy" },
+          { "who": "dad", "clip": "reach", "wait": 0.6 },
+          { "who": "dad", "to": "table_r", "clip": "walk_dad", "wait": 0.6 },
+          { "who": "dad", "face": "left", "wait": 2 },
+          { "prop": "shoe_dad", "to": "dad.handR", "wait": 1.2 },
+          { "prop": "shoe_dad", "to": "table_r", "wait": 2.5 },
+          { "who": "dad", "clip": "hop", "wait": 3.1 },
+          { "who": "you", "clip": "laugh", "mood": "happy", "wait": 2.9 },
+          { "who": "posy", "clip": "hop", "mood": "happy", "wait": 3.3 },
+          { "sound": "hum_dad", "wait": 3.1 }
+        ]
+      },
+      {
+        "label": "Ask about the boat",
+        "cost": 0,
+        "effects": { "d": 8, "curious": 2 },
+        "memory": [ "shoe" ],
+        "outcome": "He folds you a paper one and tells you everything. By morning, school shoes.",
+        "caption": "The Marigold Anne, in paper. He did all the voices.",
+        "act": [
+          { "view": "floor" },
+          { "who": "you", "clip": "hold", "mood": "happy", "face": "right" },
+          { "who": "dad", "to": "window_a", "clip": "walk_dad", "mood": "talk" },
+          { "who": "dad", "clip": "hold", "wait": 0.6 },
+          { "who": "dad", "to": "table_r", "clip": "walk_dad", "wait": 0.6 },
+          { "who": "dad", "face": "left", "wait": 2 },
+          { "sound": "paper", "wait": 1.6 },
+          { "prop": "paper_boat", "to": "dad.handR", "wait": 1.6 },
+          { "sound": "gull", "wait": 2.4 }
+        ]
+      }
+    ],
+    "after": {
+      "quiet": 4,
+      "act": [
+        { "view": "table", "wait": 0.4 },
+        { "who": "you", "hide": true, "wait": 0.5 },
+        { "who": "posy", "hide": true, "wait": 0.5 },
+        { "who": "dad", "clip": "sit", "mood": "neutral" },
+        { "who": "dad", "to": "table_r", "clip": "walk_dad" },
+        { "who": "dad", "face": "left", "wait": 1 },
+        { "prop": "shoe_dad", "to": "table_top" },
+        { "sound": "lamp", "wait": 1.2 },
+        { "sound": "knock", "wait": 2 },
+        { "sound": "knock", "wait": 2.6 },
+        { "sound": "knock", "wait": 3.2 }
+      ]
+    }
+  },
+  {
+    "id": "toosmall_g",
+    "ages": [ 5 ],
+    "type": "branch",
+    "needs": { "shoe": "go" },
+    "season": "summer",
+    "time": "dusk",
+    "scene": "Dad is home with a box. He has carried it past four harbours. Red school shoes.",
+    "stage": {
+      "view": "door",
+      "cast": [
+        { "who": "dad", "at": "floor_a", "pose": "kneel", "outfit": "coat", "mood": "happy", "face": "right" },
+        { "who": "you", "at": "floor_b", "pose": "sit_floor", "face": "left" },
+        { "who": "mum", "at": "door_b", "pose": "idle_mum", "face": "right" },
+        { "who": "posy", "at": "stove_b", "pose": "idle_posy", "face": "left" }
+      ],
+      "props": [ { "id": "shoes_red", "at": "floor_item" }, { "id": "suitcase", "at": "door" }, { "id": "shoe_dad", "at": "floor_a" } ],
+      "enter": [ { "sound": "boat_notes" }, { "sound": "door", "wait": 1.5 } ]
+    },
+    "touch": {
+      "kind": "pull",
+      "item": "shoes_red",
+      "dir": "down",
+      "times": 3,
+      "hint": "Push your foot in.",
+      "skip": "Push it in",
+      "scene": "Your toes fold over. They will not fit.",
+      "act": [ { "fx": "echo" }, { "who": "you", "mood": "sad" }, { "who": "mum", "clip": "quiet", "mood": "sad", "wait": 0.6 } ]
+    },
+    "options": [
+      {
+        "label": "Curl your toes",
+        "cost": 0,
+        "effects": { "d": 10, "kind": 1 },
+        "memory": [ "shoe" ],
+        "outcome": "You say they fit. All three of them look at your heel.",
+        "caption": "The size you were in spring. Mum stretched them with wet newspaper.",
+        "act": [
+          { "prop": "shoes_red", "to": "floor_b" },
+          { "who": "you", "clip": "idle_you", "mood": "happy" },
+          { "who": "dad", "clip": "kneel", "mood": "sad", "wait": 0.9 },
+          { "who": "posy", "clip": "quiet", "mood": "sad", "wait": 0.9 }
+        ]
+      },
+      {
+        "label": "Say \"too small\"",
+        "cost": 0,
+        "effects": { "d": 4, "bold": 1 },
+        "memory": [ "shoe" ],
+        "outcome": "He measures your foot with his hand. Then he measures it again.",
+        "caption": "One foot, measured twice. Mum stretched the shoes with wet newspaper.",
+        "act": [
+          { "prop": "shoes_red", "to": "dad.handL" },
+          { "who": "you", "clip": "shake", "mood": "talk" },
+          { "who": "dad", "clip": "reach", "mood": "sad", "wait": 0.7 }
+        ]
+      },
+      {
+        "label": "Put on his shoes",
+        "cost": 0,
+        "effects": { "d": 12, "mood": 1 },
+        "memory": [ "shoe" ],
+        "outcome": "You clomp to the bed and back. He laughs, then wipes his eyes.",
+        "caption": "His shoes, four harbours old, on their way to bed.",
+        "act": [
+          { "prop": "shoe_dad", "to": "floor_c" },
+          { "who": "you", "clip": "dance", "mood": "happy" },
+          { "who": "you", "to": "floor_c", "clip": "walk" },
+          { "sound": "knock", "wait": 0.3 },
+          { "sound": "knock", "wait": 0.7 },
+          { "who": "dad", "clip": "laugh", "mood": "happy", "wait": 0.4 },
+          { "who": "dad", "mood": "sad", "wait": 1.7 },
+          { "who": "posy", "clip": "laugh", "mood": "happy", "wait": 0.4 }
+        ]
+      }
+    ],
+    "after": {
+      "quiet": 4,
+      "act": [
+        { "view": "table", "wait": 0.4 },
+        { "who": "you", "hide": true, "wait": 0.5 },
+        { "who": "posy", "hide": true, "wait": 0.5 },
+        { "who": "dad", "hide": true, "wait": 0.7 },
+        { "prop": "shoes_red", "to": "table_top", "wait": 0.5 },
+        { "who": "mum", "clip": "reach", "mood": "neutral", "wait": 0.5 },
+        { "who": "mum", "to": "table_l", "clip": "walk", "wait": 0.5 },
+        { "who": "mum", "face": "right", "wait": 1.2 },
+        { "sound": "paper", "wait": 1.6 },
+        { "sound": "paper", "wait": 2.4 },
+        { "sound": "lamp", "wait": 3.2 }
+      ]
+    }
+  },
+  {
+    "id": "firstday",
+    "ages": [ 6 ],
+    "type": "fixed",
+    "season": "autumn",
+    "time": "dawn",
+    "scene": "First day of school. Everyone is too cheerful. Gramps has sent a card, addressed to The Captain.",
+    "stage": {
+      "view": "door",
+      "cast": [
+        { "who": "you", "at": "floor_a", "pose": "idle_you", "outfit": "school", "face": "left" },
+        { "who": "mum", "at": "door_b", "hand": "floor_b", "pose": "reach", "mood": "happy", "face": "right" },
+        { "who": "dad", "at": "stove_b", "hand": "floor_b", "pose": "sing", "mood": "talk", "face": "right" },
+        { "who": "posy", "at": "toys", "hand": "floor_b", "pose": "idle_posy", "mood": "happy", "face": "left" }
+      ],
+      "enter": [ { "sound": "pencil", "wait": 0.4 }, { "sound": "hum_dad", "wait": 1.2 } ]
+    },
+    "options": [
+      {
+        "label": "Hold tight",
+        "cost": 0,
+        "effects": { "kind": 1 },
+        "outcome": "The hand holds back just as hard.",
+        "act": [ { "view": "floor" }, { "who": "you", "clip": "hug", "mood": "sad", "face": "right" }, { "who": "you", "mood": "happy", "wait": 1.2 } ]
+      },
+      {
+        "label": "Let go first",
+        "cost": 1,
+        "effects": { "bold": 1 },
+        "outcome": "You take the stairs by yourself, loudly.",
+        "act": [
+          { "who": "you", "clip": "wave", "mood": "happy" },
+          { "who": "you", "to": "door", "clip": "walk" },
+          { "sound": "door", "wait": 0.6 },
+          { "sound": "knock", "wait": 1.1 },
+          { "sound": "knock", "wait": 1.5 }
+        ]
+      },
+      {
+        "label": "Look back",
+        "cost": 0,
+        "effects": { "curious": 1 },
+        "outcome": "All of them are waving. Nobody is doing it properly.",
+        "act": [
+          { "view": "wide" },
+          { "who": "you", "clip": "quiet", "mood": "happy" },
+          { "who": "you", "to": "door_a", "clip": "walk" },
+          { "who": "you", "face": "right", "wait": 0.9 },
+          { "who": "mum", "clip": "wave", "mood": "happy", "wait": 0.5 },
+          { "who": "dad", "clip": "wave", "mood": "happy", "wait": 0.7 },
+          { "who": "posy", "clip": "wave", "mood": "happy", "wait": 0.9 }
+        ]
+      }
+    ],
+    "after": {
+      "quiet": 5,
+      "act": [
+        { "view": "door" },
+        { "who": "you", "to": "door", "clip": "walk", "wait": 0.6 },
+        { "sound": "door", "wait": 1.6 },
+        { "who": "you", "hide": true, "wait": 2 },
+        { "view": "lamp", "wait": 2.4 },
+        { "sound": "lamp", "wait": 3.4 },
+        { "fx": "lampflare", "wait": 3.4 }
+      ]
+    }
+  }
+]

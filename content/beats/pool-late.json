@@ -1,0 +1,112 @@
+[
+  {
+    "id":"paintover","ages":[5],"type":"pool","needs":{"drawn":true},"priority":1,"season":"spring","time":"day","scene":"Since breakfast, Mum has been looking at your drawing. The paint is already open.",
+    "stage": {
+      "view": "wall",
+      "cast": [
+        {"who":"mum","at":"wall_a","pose":"idle_mum","mood":"sad","face":"right"},
+        {"who":"you","at":"bed","pose":"sit_floor","mood":"neutral","face":"right"}
+      ],
+      "enter": [{"sound":"clank","wait":0.5}]
+    },
+    "options": [
+      { "label":"Hand her the brush","cost":1,"effects":{"m":8,"jar":1},"mark":["drawing_painted"],"unmark":["drawing","drawing_bed"],"memory":["drawing"],"outcome":"Two coats. When the sun is low, the legs still show through.","caption":"A clean wall, if you did not know where to look.",
+        "act": [
+          {"who":"you","mood":"happy"},
+          {"who":"mum","clip":"reach","mood":"neutral","wait":0.2},
+          {"sound":"soft","wait":0.6},
+          {"sound":"soft","wait":1.1},
+          {"who":"mum","mood":"happy","wait":1.4}
+        ] },
+      { "label":"Stand in front of it","cost":1,"effects":{"bold":1,"m":4},"mark":["drawing_frame"],"memory":["drawing"],"outcome":"Mum paints a frame around it and, since you won't move, around you.","caption":"Artist and work, framed together in cream.",
+        "act": [
+          {"who":"mum","clip":"walk","to":"bed_a","mood":"sad"},
+          {"who":"you","clip":"walk","to":"wall_a","mood":"neutral","wait":0.1},
+          {"who":"you","face":"left","mood":"sad","wait":1},
+          {"who":"mum","clip":"reach","mood":"happy","wait":1,"face":"right"},
+          {"sound":"soft","wait":1.3}
+        ] },
+      { "label":"Add Gramps","cost":0,"effects":{"kind":1,"m":6},"memory":["drawing","gramps"],"outcome":"You draw him by the door, keys first. Mum presses the lid shut.","caption":"Gramps, back on the wall, where Mum could see him.",
+        "act": [
+          {"who":"you","clip":"reach","mood":"happy","face":"right"},
+          {"sound":"pencil"},
+          {"sound":"keys","wait":0.7},
+          {"who":"mum","clip":"walk","to":"bed_a","mood":"sad"},
+          {"who":"mum","clip":"kneel","mood":"happy","wait":1,"face":"right"},
+          {"sound":"clank","wait":1.4}
+        ] }
+    ]
+  },
+  {
+    "id":"haircut","ages":[5],"type":"pool","season":"spring","time":"day","scene":"Welcome to the salon. Posy has scissors, a towel and one customer. Don't turn round.",
+    "stage": {
+      "view": "floor",
+      "cast": [
+        {"who":"you","at":"floor_item","pose":"idle_you","mood":"neutral","face":"right"},
+        {"who":"posy","at":"floor_a","pose":"idle_posy","mood":"happy","face":"right"},
+        {"who":"mum","at":"window_b","pose":"idle_mum","mood":"neutral","face":"right"}
+      ],
+      "enter": [{"sound":"paper","wait":0.8},{"sound":"paper","wait":1.2}]
+    },
+    "options": [
+      { "label":"Sit bravely","cost":1,"effects":{"p":12},"set":{"hair":true},"memory":["salon"],"outcome":"Snip. A long quiet. \"It was like that,\" says Posy.","caption":"You wore the gap all summer. People asked where you got it.",
+        "act": [
+          {"who":"posy","clip":"reach","mood":"happy"},
+          {"sound":"paper","wait":0.3},
+          {"sound":"paper","wait":0.8},
+          {"who":"posy","mood":"sad","wait":1.6},
+          {"who":"you","mood":"happy","wait":1.6}
+        ] },
+      { "label":"Cut hers","cost":2,"effects":{"p":6,"m":-6,"bold":2,"mood":1},"set":{"plait":true},"memory":["salon"],"outcome":"One plait lies on the rug. Posy salutes it. Mum needs a chair.","caption":"Your first and last customer, half pleased.",
+        "act": [
+          {"who":"posy","clip":"kneel_kid","mood":"happy","face":"left"},
+          {"who":"you","clip":"reach","mood":"happy","wait":0.6,"face":"left"},
+          {"sound":"paper","wait":1.1},
+          {"who":"mum","clip":"startle","mood":"sad","wait":1.1}
+        ] },
+      { "label":"Warn Mum","cost":0,"effects":{"m":5,"p":-8},"memory":["salon"],"outcome":"Mum pockets the scissors. Posy closes the salon, and then her face.","caption":"Closed until further notice, by order of Mum.",
+        "act": [
+          {"who":"you","mood":"talk","face":"right"},
+          {"who":"mum","clip":"walk","to":"table_r","mood":"sad"},
+          {"who":"mum","clip":"reach","mood":"talk","wait":1},
+          {"who":"posy","clip":"walk_posy","to":"door_a","mood":"sad","wait":0.8},
+          {"who":"posy","face":"left","wait":1.4},
+          {"sound":"knock","wait":1.5}
+        ] }
+    ]
+  },
+  {
+    "id":"posysecret","ages":[5],"type":"pool","season":"summer","time":"night","scene":"Posy's best friend has a new best friend. You are told this because you are five.",
+    "stage": {
+      "view": "loft",
+      "cast": [
+        {"who":"posy","at":"loft_a","pose":"sit_floor","mood":"sad","face":"right"},
+        {"who":"you","at":"loft_b","pose":"sit_floor","mood":"neutral","face":"left"}
+      ],
+      "enter": [{"who":"posy","mood":"talk","wait":0.3},{"who":"posy","mood":"sad","wait":1.2}]
+    },
+    "options": [
+      { "label":"Give her your pebble","cost":1,"effects":{"p":12,"kind":1},"set":{"pebble":true},"mark":["pebble"],"memory":["pebble","museum"],"outcome":"It goes at the front of the case, ahead of the Roman spoon.","caption":"Museum of Posy, first pebble. Lent by you, for ever.",
+        "act": [
+          {"who":"you","mood":"happy"},
+          {"sound":"knock","wait":0.6},
+          {"who":"posy","mood":"happy","wait":0.7},
+          {"fx":"lampflare","wait":0.9}
+        ] },
+      { "label":"Offer to bite the friend","cost":1,"effects":{"p":10,"bold":1},"outcome":"She laughs into the pillow until the pillow is wet.","caption":"You offered to bite someone for her. The offer still stands.",
+        "act": [
+          {"who":"you","mood":"talk"},
+          {"who":"posy","clip":"lie","mood":"happy","wait":0.5},
+          {"sound":"hum_posy","wait":0.6},
+          {"who":"posy","mood":"sad","wait":1.8}
+        ] },
+      { "label":"Just lie there","cost":0,"effects":{"p":6},"outcome":"You breathe in time with her. After a while, so does the harbour.","caption":"Two people not talking about it, very well.",
+        "act": [
+          {"view":"wide"},
+          {"who":"you","clip":"lie","mood":"neutral"},
+          {"who":"posy","clip":"lie","mood":"neutral","wait":0.4},
+          {"sound":"hum_posy","wait":0.9}
+        ] }
+    ]
+  }
+]
